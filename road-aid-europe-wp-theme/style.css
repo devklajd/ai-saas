@@ -2483,7 +2483,7 @@ input:focus, textarea:focus, select:focus {
 }
 .cover-strip{
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 12px;
 }
 .cover-strip-item{
@@ -2546,6 +2546,64 @@ input:focus, textarea:focus, select:focus {
   .cover-strip-item,
   .cover-strip-icon{ transition: none; }
   .cover-strip-item:hover{ transform: none; }
+}
+
+/* Replacement Car — between What we cover and Fly & Fix */
+.mock-replacement{
+  padding: 0;
+  background: linear-gradient(90deg, var(--bg) 0%, color-mix(in srgb, var(--panel) 60%, var(--bg)) 55%, color-mix(in srgb, var(--brand) 5%, var(--bg)) 100%);
+  color: var(--text);
+}
+.mock-replacement-grid{
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  gap: 28px;
+  align-items: center;
+  padding: 40px 0;
+}
+.mock-replacement-copy h2{
+  margin: 0 0 14px;
+  font-family: var(--font-heading);
+  font-size: clamp(26px, 3.2vw, 36px);
+  color: var(--text);
+  letter-spacing: -.3px;
+  line-height: 1.15;
+}
+.mock-replacement-intro{
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.6;
+  max-width: 54ch;
+}
+.mock-replacement-intro a{
+  color: var(--brand);
+  font-weight: 700;
+  text-decoration: none;
+}
+.mock-replacement-intro a:hover,
+.mock-replacement-intro a:focus-visible{
+  text-decoration: underline;
+}
+.mock-replacement-btn{
+  border-radius: 999px !important;
+  margin-top: 8px;
+}
+.mock-replacement-media{
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 14px 32px rgba(0,0,0,.18);
+  max-width: 420px;
+  justify-self: end;
+  width: 100%;
+}
+.mock-replacement-media img{
+  width: 100%;
+  height: auto;
+  display: block;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  object-position: center top;
 }
 
 /* Medical — brand-tinted panel; colors follow light/dark tokens */
@@ -3013,7 +3071,8 @@ input:focus, textarea:focus, select:focus {
   .cover-strip-section{ padding: 28px 0 30px; }
   .cover-strip-head{ margin-bottom: 16px; }
   .cover-strip{ grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-  .mock-medical-grid, .mock-flyfix-grid{ grid-template-columns: 1fr; }
+  .mock-medical-grid, .mock-flyfix-grid, .mock-replacement-grid{ grid-template-columns: 1fr; }
+  .mock-replacement-media{ max-width: 480px; justify-self: start; }
   .mock-coverage-panel{ grid-template-columns: 1fr; min-height: 0; }
   .mock-coverage-left{
     grid-template-columns: 1fr auto;
@@ -3052,18 +3111,31 @@ input:focus, textarea:focus, select:focus {
     word-break: break-word;
   }
   .mock-medical .container,
-  .mock-flyfix .container{ padding-bottom: 8px; }
+  .mock-flyfix .container,
+  .mock-replacement .container{ padding-bottom: 8px; }
   .mock-medical-heading{ gap: 10px; }
   .mock-medical-heading h2{ font-size: clamp(24px, 7vw, 30px); }
+  .mock-replacement-copy h2{ font-size: clamp(24px, 7vw, 30px); }
   .mock-detail-card{ min-width: 0; }
   .mock-flyfix-steps{ grid-template-columns: 1fr; }
   .mock-flyfix-steps::before{ display: none; }
   .mock-flyfix-inset{ width: 44%; right: 10px; bottom: 10px; }
-  .mock-medical-grid{ padding: 28px 0; }
+  .mock-medical-grid,
+  .mock-replacement-grid{ padding: 28px 0; }
   .mock-flyfix{ padding: 28px 0; }
   .mock-coverage-left{ padding: 28px max(24px, env(safe-area-inset-right, 0px)) 22px max(24px, env(safe-area-inset-left, 0px)); }
   .sticky-help{
     right: max(12px, env(safe-area-inset-right, 0px));
     bottom: max(12px, env(safe-area-inset-bottom, 0px));
   }
+}
+
+/* ======= ADEL AGENCY PAYMENT NOTICE ======= */
+.rae-adel-payment-notice {
+  margin: 0 0 20px;
+  border-left: 3px solid var(--brand, #ED1C24);
+}
+.rae-adel-payment-notice .btn {
+  display: inline-flex;
+  margin-top: 8px;
 }
