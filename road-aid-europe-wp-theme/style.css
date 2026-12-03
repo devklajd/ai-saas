@@ -2593,7 +2593,7 @@ input:focus, textarea:focus, select:focus {
   border-radius: 18px;
   overflow: hidden;
   box-shadow: 0 14px 32px rgba(0,0,0,.18);
-  max-width: 420px;
+  max-width: 560px;
   justify-self: end;
   width: 100%;
 }
@@ -2601,9 +2601,9 @@ input:focus, textarea:focus, select:focus {
   width: 100%;
   height: auto;
   display: block;
-  aspect-ratio: 4/5;
+  aspect-ratio: 4/3;
   object-fit: cover;
-  object-position: center top;
+  object-position: center center;
 }
 
 /* Medical — brand-tinted panel; colors follow light/dark tokens */
