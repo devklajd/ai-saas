@@ -536,16 +536,26 @@ function road_aid_fetch_instagram_profile( $username ) {
 	}
 
 	$cache_key = 'rae_ig_' . md5( strtolower( $username ) );
-	$cached    = get_transient( $cache_key );
+	$cached = get_transient( $cache_key );
 	if ( is_array( $cached ) && ! empty( $cached['posts'] ) ) {
-		$cached = road_aid_instagram_prefer_local_images( $cached, true );
-		set_transient( $cache_key, $cached, 6 * HOUR_IN_SECONDS );
-		return $cached;
+		// Serve from cache without remote downloads during page render (TTFB).
+		return road_aid_instagram_prefer_local_images( $cached, false );
+	}
+
+	$seed = road_aid_instagram_load_seed( $username );
+	if ( is_array( $seed ) && ! empty( $seed['posts'] ) ) {
+		$seed = road_aid_instagram_prefer_local_images( $seed, false );
+		set_transient( $cache_key, $seed, 6 * HOUR_IN_SECONDS );
+		// Refresh in the background; never block the homepage on Instagram HTTP.
+		if ( ! wp_next_scheduled( 'road_aid_instagram_refresh', array( $username ) ) ) {
+			wp_schedule_single_event( time() + 30, 'road_aid_instagram_refresh', array( $username ) );
+		}
+		return $seed;
 	}
 
 	$url  = 'https://i.instagram.com/api/v1/users/web_profile_info/?username=' . rawurlencode( $username );
 	$args = array(
-		'timeout'    => 12,
+		'timeout'    => 4,
 		'redirection'=> 2,
 		'headers'    => array(
 			'User-Agent'      => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36',
@@ -573,16 +583,51 @@ function road_aid_fetch_instagram_profile( $username ) {
 		return $payload;
 	}
 
-	$seed = road_aid_instagram_load_seed( $username );
-	if ( is_array( $seed ) && ! empty( $seed['posts'] ) ) {
-		$seed = road_aid_instagram_prefer_local_images( $seed, true );
-		// Keep seed warm for an hour so we do not hammer a failing endpoint.
-		set_transient( $cache_key, $seed, HOUR_IN_SECONDS );
-		return $seed;
-	}
-
 	return null;
 }
+
+/**
+ * Background Instagram refresh (cron) — keeps homepage TTFB free of remote calls.
+ *
+ * @param string $username Instagram username.
+ */
+function road_aid_instagram_refresh_handler( $username ) {
+	$username = preg_replace( '/[^A-Za-z0-9._]/', '', (string) $username );
+	if ( $username === '' ) {
+		return;
+	}
+	$cache_key = 'rae_ig_' . md5( strtolower( $username ) );
+	delete_transient( $cache_key );
+
+	$url  = 'https://i.instagram.com/api/v1/users/web_profile_info/?username=' . rawurlencode( $username );
+	$args = array(
+		'timeout'     => 12,
+		'redirection' => 2,
+		'headers'     => array(
+			'User-Agent'      => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36',
+			'Accept'          => '*/*',
+			'Accept-Language' => 'en-US,en;q=0.9',
+			'X-IG-App-ID'     => '936619743392459',
+			'Origin'          => 'https://www.instagram.com',
+			'Referer'         => 'https://www.instagram.com/',
+		),
+	);
+	$response = wp_remote_get( $url, $args );
+	if ( is_wp_error( $response ) || (int) wp_remote_retrieve_response_code( $response ) !== 200 ) {
+		return;
+	}
+	$body = json_decode( wp_remote_retrieve_body( $response ), true );
+	if ( ! is_array( $body ) || empty( $body['data']['user'] ) ) {
+		return;
+	}
+	$payload = road_aid_instagram_normalize_user( $username, $body['data']['user'] );
+	if ( $payload && ! empty( $payload['posts'] ) ) {
+		$payload = road_aid_instagram_prefer_local_images( $payload, true );
+		set_transient( $cache_key, $payload, 12 * HOUR_IN_SECONDS );
+		road_aid_instagram_store_seed( $username, $payload );
+	}
+}
+add_action( 'road_aid_instagram_refresh', 'road_aid_instagram_refresh_handler', 10, 1 );
 
 /**
  * Render HTML for one Instagram carousel section.
@@ -674,7 +719,7 @@ add_action( 'wp_ajax_upload-attachment', 'road_aid_bump_limits_for_image_metadat
  */
 function road_aid_enqueue_assets() {
 	// Theme uses RBNo 3.1 (loaded via @font-face in style.css from assets/fonts/)
-	wp_enqueue_style( 'road-aid-style', get_stylesheet_uri(), array(), '1.6.6' );
+	wp_enqueue_style( 'road-aid-style', get_stylesheet_uri(), array(), '1.7.0' );
 	
 	// Enqueue JavaScript
 	wp_enqueue_script( 'road-aid-script', get_template_directory_uri() . '/assets/theme.js', array(), '1.2.1', true );
@@ -3113,74 +3158,180 @@ add_action( 'send_headers', 'road_aid_security_headers' );
  */
 
 /**
+ * Shared business facts for Schema.org payloads.
+ *
+ * @return array<string, mixed>
+ */
+function road_aid_schema_business_core() {
+	$phone = road_aid_get_emergency_phone();
+	$email = road_aid_get_business_email();
+	$logo  = get_template_directory_uri() . '/assets/road aid europe logo new.svg';
+	$cities = array(
+		'Tirana', 'Durres', 'Vlora', 'Saranda', 'Shkoder', 'Elbasan', 'Fier',
+		'Korce', 'Berat', 'Lezhe', 'Gjirokaster', 'Kukes', 'Ksamil',
+	);
+	$area = array_map(
+		static function ( $city ) {
+			return array(
+				'@type' => 'City',
+				'name'  => $city,
+			);
+		},
+		$cities
+	);
+	$area[] = array(
+		'@type' => 'Country',
+		'name'  => 'Albania',
+	);
+
+	$services = array(
+		array( 'name' => 'Towing', 'desc' => '24/7 tow truck and vehicle recovery across Albania.' ),
+		array( 'name' => 'Replacement Car', 'desc' => 'Temporary replacement car while your vehicle is repaired.' ),
+		array( 'name' => 'Battery Assistance', 'desc' => 'Jump-start and battery roadside help.' ),
+		array( 'name' => 'Flat Tire', 'desc' => 'Tire change and puncture roadside assistance.' ),
+		array( 'name' => 'Lockout', 'desc' => 'Car lockout assistance without damaging the vehicle.' ),
+		array( 'name' => 'Fuel Delivery', 'desc' => 'Emergency fuel delivery to your location.' ),
+		array( 'name' => 'Accident Assistance', 'desc' => 'Collision and off-road recovery support.' ),
+		array( 'name' => 'Fly & Fix', 'desc' => 'Airport car drop-off for maintenance and approved repairs.' ),
+		array( 'name' => 'Medical Assistance Coordination', 'desc' => 'Help coordinating local healthcare access for travellers.' ),
+	);
+
+	$offer_items = array();
+	foreach ( $services as $i => $svc ) {
+		$offer_items[] = array(
+			'@type'       => 'Offer',
+			'itemOffered' => array(
+				'@type'       => 'Service',
+				'name'        => $svc['name'],
+				'description' => $svc['desc'],
+				'provider'    => array( '@id' => home_url( '/#organization' ) ),
+				'areaServed'  => 'AL',
+			),
+		);
+	}
+
+	$core = array(
+		'@id'               => home_url( '/#organization' ),
+		'name'              => 'Road Aid Europe',
+		'alternateName'     => 'ROAD AID Europe',
+		'url'               => home_url( '/' ),
+		'logo'              => $logo,
+		'image'             => $logo,
+		'telephone'         => $phone,
+		'priceRange'        => '$$',
+		'currenciesAccepted'=> 'EUR, ALL',
+		'paymentAccepted'   => 'Cash, Credit Card',
+		'address'           => array(
+			'@type'           => 'PostalAddress',
+			'addressLocality' => 'Tirana',
+			'addressCountry'  => 'AL',
+		),
+		'geo'               => array(
+			'@type'     => 'GeoCoordinates',
+			'latitude'  => 41.3275,
+			'longitude' => 19.8187,
+		),
+		'areaServed'        => $area,
+		'availableLanguage' => array( 'en', 'sq', 'it', 'de', 'es' ),
+		'openingHoursSpecification' => array(
+			'@type'     => 'OpeningHoursSpecification',
+			'dayOfWeek' => array( 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday' ),
+			'opens'     => '00:00',
+			'closes'    => '23:59',
+		),
+		'contactPoint'      => array(
+			array(
+				'@type'             => 'ContactPoint',
+				'telephone'         => $phone,
+				'contactType'       => 'customer support',
+				'areaServed'        => 'AL',
+				'availableLanguage' => array( 'en', 'sq', 'it', 'de', 'es' ),
+				'contactOption'     => 'TollFree',
+			),
+			array(
+				'@type'             => 'ContactPoint',
+				'telephone'         => $phone,
+				'contactType'       => 'emergency',
+				'areaServed'        => 'AL',
+				'availableLanguage' => array( 'en', 'sq' ),
+			),
+		),
+		'sameAs'            => array(
+			'https://www.instagram.com/roadaideurope/',
+			'https://www.instagram.com/flyandfixalb/',
+		),
+		'hasOfferCatalog'   => array(
+			'@type'           => 'OfferCatalog',
+			'name'            => 'Roadside assistance services',
+			'itemListElement' => $offer_items,
+		),
+	);
+
+	if ( ! empty( $email ) ) {
+		$core['email'] = $email;
+	}
+
+	return $core;
+}
+
+/**
  * Add Schema.org structured data (Organization)
  */
 function road_aid_schema_organization() {
-	// Don't run in admin or during installation
 	if ( is_admin() || defined( 'WP_INSTALLING' ) || ! function_exists( 'get_bloginfo' ) ) {
 		return;
 	}
-	
-	$schema = array(
-		'@context' => 'https://schema.org',
-		'@type' => 'Organization',
-		'name' => get_bloginfo( 'name' ),
-		'url' => home_url(),
-		'logo' => get_template_directory_uri() . '/assets/road aid europe logo new.svg',
-		'contactPoint' => array(
-			'@type' => 'ContactPoint',
-			'telephone' => road_aid_get_emergency_phone(),
-			'contactType' => 'customer service',
-			'areaServed' => 'AL',
-			'availableLanguage' => array( 'en', 'sq' ),
+
+	$core   = road_aid_schema_business_core();
+	$schema = array_merge(
+		array(
+			'@context' => 'https://schema.org',
+			'@type'    => 'Organization',
 		),
-		'sameAs' => array(
-			// Add social media URLs here if available
-		),
+		$core
 	);
-	
-	// Add email if available
-	$email = road_aid_get_business_email();
-	if ( ! empty( $email ) ) {
-		$schema['email'] = $email;
-	}
-	
-	echo '<script type="application/ld+json">' . wp_json_encode( $schema, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT ) . '</script>' . "\n";
+
+	echo '<script type="application/ld+json">' . wp_json_encode( $schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>' . "\n";
 }
 add_action( 'wp_head', 'road_aid_schema_organization', 5 );
 
 /**
- * Add Schema.org structured data for LocalBusiness
+ * Enhanced LocalBusiness / EmergencyService schema for roadside assistance.
  */
 function road_aid_schema_local_business() {
-	// Don't run in admin or during installation
 	if ( is_admin() || defined( 'WP_INSTALLING' ) || ! function_exists( 'is_front_page' ) ) {
 		return;
 	}
-	
-	if ( ! is_front_page() ) {
+
+	// Homepage + key service pages.
+	$slugs = array( 'assistance', 'services', 'coverage', 'emergency', 'about' );
+	$on_key_page = is_front_page() || ( is_page() && in_array( get_post_field( 'post_name', get_queried_object_id() ), $slugs, true ) );
+	if ( ! $on_key_page ) {
 		return;
 	}
-	
-	$schema = array(
-		'@context' => 'https://schema.org',
-		'@type' => 'LocalBusiness',
-		'name' => get_bloginfo( 'name' ),
-		'image' => get_template_directory_uri() . '/assets/road aid europe logo new.svg',
-		'telephone' => road_aid_get_emergency_phone(),
-		'priceRange' => '$$',
-		'address' => array(
-			'@type' => 'PostalAddress',
-			'addressCountry' => 'AL',
+
+	$core   = road_aid_schema_business_core();
+	$schema = array_merge(
+		array(
+			'@context' => 'https://schema.org',
+			'@type'    => array( 'AutomotiveBusiness', 'EmergencyService', 'LocalBusiness' ),
+			'@id'      => home_url( '/#localbusiness' ),
+			'description' => '24/7 roadside assistance, towing, replacement cars and traveller support across Albania.',
+			'knowsAbout'  => array(
+				'Roadside assistance',
+				'Towing',
+				'Vehicle recovery',
+				'Replacement car',
+				'Tirana Airport car care',
+			),
 		),
+		$core
 	);
-	
-	$email = road_aid_get_business_email();
-	if ( ! empty( $email ) ) {
-		$schema['email'] = $email;
-	}
-	
-	echo '<script type="application/ld+json">' . wp_json_encode( $schema, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT ) . '</script>' . "\n";
+	// Keep a distinct @id from Organization while sharing facts.
+	$schema['@id'] = home_url( '/#localbusiness' );
+	$schema['parentOrganization'] = array( '@id' => home_url( '/#organization' ) );
+
+	echo '<script type="application/ld+json">' . wp_json_encode( $schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>' . "\n";
 }
 add_action( 'wp_head', 'road_aid_schema_local_business', 5 );
 
@@ -3560,6 +3711,14 @@ function road_aid_resource_hints( $urls, $relation_type ) {
 			'href' => 'https://fonts.gstatic.com',
 			'crossorigin',
 		);
+		$urls[] = array(
+			'href' => 'https://www.googletagmanager.com',
+			'crossorigin',
+		);
+	}
+	if ( 'dns-prefetch' === $relation_type ) {
+		$urls[] = 'https://www.google.com';
+		$urls[] = 'https://www.googletagmanager.com';
 	}
 	return $urls;
 }
@@ -3726,3 +3885,167 @@ function road_aid_screen_reader_styles() {
 }
 add_action( 'wp_head', 'road_aid_screen_reader_styles' );
 
+
+/**
+ * ========================================
+ * AI VISIBILITY 2027 — metas, GA4, perf, llms.txt
+ * ========================================
+ */
+
+/**
+ * Default meta descriptions for thin key pages (Yoast filter + fallback).
+ *
+ * @return array<string, string>
+ */
+function road_aid_page_meta_descriptions() {
+	return array(
+		'assistance' => 'Need roadside help in Albania? Call Road Aid Europe 24/7 for towing, jump-starts, tire changes, fuel delivery, lockout and accident assistance.',
+		'services'   => 'Road Aid Europe services: 24/7 towing, replacement cars, battery and tire help, fuel delivery, lockout, Fly & Fix airport car care, and medical coordination.',
+		'coverage'   => 'Roadside assistance coverage across Albania — Tirana, Durres, Vlora, Saranda, Shkoder and nationwide dispatch day and night.',
+		'about'      => 'About Road Aid Europe: professional 24/7 roadside assistance and towing across Albania for tourists, rentals, fleets and local drivers.',
+		'emergency'  => 'Emergency roadside assistance in Albania. Call +355 4 452 7122 for immediate towing and breakdown recovery, 24 hours a day.',
+		'home'       => '24/7 roadside assistance in Albania — towing, replacement cars, tire change, fuel, lockout and traveller support. Call Road Aid Europe now.',
+	);
+}
+
+/**
+ * Yoast SEO meta description overrides for key pages.
+ *
+ * @param string $desc Current description.
+ * @return string
+ */
+function road_aid_filter_yoast_metadesc( $desc ) {
+	if ( ! empty( $desc ) ) {
+		return $desc;
+	}
+	$map = road_aid_page_meta_descriptions();
+	if ( is_front_page() && ! empty( $map['home'] ) ) {
+		return $map['home'];
+	}
+	if ( is_page() ) {
+		$slug = get_post_field( 'post_name', get_queried_object_id() );
+		if ( $slug && isset( $map[ $slug ] ) ) {
+			return $map[ $slug ];
+		}
+	}
+	return $desc;
+}
+add_filter( 'wpseo_metadesc', 'road_aid_filter_yoast_metadesc', 20 );
+
+/**
+ * Detect AI referral hosts for GA4 custom events.
+ */
+function road_aid_ai_referral_tracking() {
+	if ( is_admin() ) {
+		return;
+	}
+	?>
+<script id="rae-ai-referral-tracking">
+(function () {
+  try {
+    var hosts = {
+      'chat.openai.com': 'chatgpt',
+      'chatgpt.com': 'chatgpt',
+      'openai.com': 'chatgpt',
+      'gemini.google.com': 'gemini',
+      'bard.google.com': 'gemini',
+      'perplexity.ai': 'perplexity',
+      'www.perplexity.ai': 'perplexity',
+      'copilot.microsoft.com': 'copilot',
+      'claude.ai': 'claude',
+      'you.com': 'you',
+      'phind.com': 'phind'
+    };
+    var ref = document.referrer || '';
+    if (!ref) return;
+    var a = document.createElement('a');
+    a.href = ref;
+    var host = (a.hostname || '').toLowerCase().replace(/^www\./, '');
+    var source = hosts[a.hostname.toLowerCase()] || hosts[host];
+    if (!source) {
+      if (host.indexOf('openai') !== -1) source = 'chatgpt';
+      else if (host.indexOf('perplexity') !== -1) source = 'perplexity';
+      else if (host.indexOf('gemini') !== -1 || host.indexOf('bard') !== -1) source = 'gemini';
+      else return;
+    }
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ window.dataLayer.push(arguments); }
+    gtag('event', 'ai_referral', {
+      ai_source: source,
+      referrer_host: a.hostname,
+      page_path: location.pathname
+    });
+    // Mark session for conversion attribution when tel/WhatsApp CTA is used.
+    try { sessionStorage.setItem('rae_ai_source', source); } catch (e) {}
+  } catch (err) {}
+})();
+(function () {
+  function bind() {
+    var source = null;
+    try { source = sessionStorage.getItem('rae_ai_source'); } catch (e) {}
+    if (!source) return;
+    document.addEventListener('click', function (ev) {
+      var t = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+      if (!t || !t.href) return;
+      var href = t.getAttribute('href') || '';
+      var conv = null;
+      if (href.indexOf('tel:') === 0) conv = 'phone_click';
+      else if (href.indexOf('whatsapp') !== -1 || href.indexOf('wa.me') !== -1) conv = 'whatsapp_click';
+      if (!conv) return;
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){ window.dataLayer.push(arguments); }
+      gtag('event', conv, {
+        ai_source: source,
+        link_url: href,
+        page_path: location.pathname
+      });
+    }, { passive: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind);
+  else bind();
+})();
+</script>
+	<?php
+}
+add_action( 'wp_footer', 'road_aid_ai_referral_tracking', 20 );
+
+/**
+ * Serve /llms.txt from theme file when present at document root fallback.
+ */
+function road_aid_llms_txt_request() {
+	if ( is_admin() ) {
+		return;
+	}
+	$uri = isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '';
+	$path = wp_parse_url( $uri, PHP_URL_PATH );
+	if ( ! $path || ! preg_match( '#^/llms\.txt/?$#', $path ) ) {
+		return;
+	}
+	$file = get_template_directory() . '/llms.txt';
+	if ( ! file_exists( $file ) ) {
+		status_header( 404 );
+		exit;
+	}
+	status_header( 200 );
+	header( 'Content-Type: text/plain; charset=utf-8' );
+	header( 'X-Robots-Tag: all' );
+	header( 'Cache-Control: public, max-age=3600' );
+	readfile( $file );
+	exit;
+}
+add_action( 'template_redirect', 'road_aid_llms_txt_request', 0 );
+
+/**
+ * Mention llms.txt in robots.txt output.
+ *
+ * @param string $output Robots.txt content.
+ * @return string
+ */
+function road_aid_robots_llms( $output ) {
+	$line = 'LLMs-Txt: ' . home_url( '/llms.txt' );
+	if ( false === strpos( $output, 'LLMs-Txt:' ) ) {
+		$output = rtrim( $output ) . "\n\n# Optional AI discovery (experimental)\n" . $line . "\n";
+	}
+	return $output;
+}
+add_filter( 'robots_txt', 'road_aid_robots_llms', 20 );

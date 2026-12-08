@@ -107,9 +107,22 @@ $home_strings = array(
 	'>Drivers reach you fast<'       => '>' . __( 'Drivers reach you fast', 'road-aid-europe' ) . '<',
 	'It only takes 30 seconds to share your location so our drivers can reach you faster.' => __( 'It only takes 30 seconds to share your location so our drivers can reach you faster.', 'road-aid-europe' ),
 	'>What we cover<'                => '>' . __( 'What we cover', 'road-aid-europe' ) . '<',
+	'How we can help you on the road.' => __( 'How we can help you on the road.', 'road-aid-europe' ),
+	'Six essentials. One call away — 24/7 across Albania.' => __( 'How we can help you on the road.', 'road-aid-europe' ),
 	'Every common roadside emergency, handled by verified local professionals.' => __( 'Every common roadside emergency, handled by verified local professionals.', 'road-aid-europe' ),
 	'>Request Service<'              => '>' . __( 'Request Service', 'road-aid-europe' ) . '<',
+	'>Towing<'                       => '>' . __( 'Towing', 'road-aid-europe' ) . '<',
+	'>Replacement Car<'              => '>' . __( 'Replacement Car', 'road-aid-europe' ) . '<',
 	'>Towing Service<'               => '>' . __( 'Towing Service', 'road-aid-europe' ) . '<',
+	'A replacement car while yours is being repaired' => __( 'A replacement car while yours is being repaired', 'road-aid-europe' ),
+	'If your car breaks down in Albania and needs repairs, Road Aid Europe can provide a replacement car so you can continue your journey.' => __( 'If your car breaks down in Albania and needs repairs, Road Aid Europe can provide a replacement car so you can continue your journey.', 'road-aid-europe' ),
+	'You can keep it until your own car is ready to collect.' => __( 'You can keep it until your own car is ready to collect.', 'road-aid-europe' ),
+	'Call us on <a href="tel:+35544527122">+355 4 452 7122</a>. Tell us where you are, and we’ll confirm availability, the price and where you can pick up the car.' => sprintf(
+		/* translators: %s: clickable phone number */
+		__( 'Call us on %s. Tell us where you are, and we’ll confirm availability, the price and where you can pick up the car.', 'road-aid-europe' ),
+		'<a href="tel:+35544527122">+355 4 452 7122</a>'
+	),
+	'>Call for a Replacement Car<'   => '>' . __( 'Call for a Replacement Car', 'road-aid-europe' ) . '<',
 	'Fast and reliable tow truck service to move your vehicle safely to the nearest garage or your preferred location.' => __( 'Fast and reliable tow truck service to move your vehicle safely to the nearest garage or your preferred location.', 'road-aid-europe' ),
 	'>Battery Jump Start Service<'   => '>' . __( 'Battery Jump Start Service', 'road-aid-europe' ) . '<',
 	'Dead battery? We provide quick battery jump start roadside assistance to start your vehicle and get you moving again.' => __( 'Dead battery? We provide quick battery jump start roadside assistance to start your vehicle and get you moving again.', 'road-aid-europe' ),
