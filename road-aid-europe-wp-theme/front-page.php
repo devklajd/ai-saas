@@ -248,6 +248,10 @@ if ( $instagram_sections !== '' && strpos( $html, 'id="instagram-roadaid"' ) ===
 	}
 }
 
+if ( function_exists( 'road_aid_link_home_coverage_cities' ) ) {
+	$html = road_aid_link_home_coverage_cities( $html );
+}
+
 if ( function_exists( 'road_aid_render_home_debug_panel' ) ) {
 	road_aid_render_home_debug_panel(
 		array(

@@ -40,8 +40,8 @@ function road_aid_city_phone_display() {
  *
  * @return array<string, array{name:string, desc:string}>
  */
-function road_aid_city_service_catalog() {
-	return array(
+function road_aid_city_service_catalog( $lang = 'en' ) {
+	$catalog = array(
 		'towing'      => array( 'name' => 'Towing & vehicle recovery', 'desc' => 'Flatbed and tow truck transport to a workshop, your hotel or a safe location.' ),
 		'jumpstart'   => array( 'name' => 'Battery jump-start', 'desc' => 'Flat battery help on the spot, with battery replacement coordinated if needed.' ),
 		'tire'        => array( 'name' => 'Flat tire change', 'desc' => 'Spare wheel fitting and puncture help so you can keep driving.' ),
@@ -52,6 +52,10 @@ function road_aid_city_service_catalog() {
 		'replacement' => array( 'name' => 'Replacement car', 'desc' => 'A replacement car while yours is repaired, subject to availability.' ),
 		'english'     => array( 'name' => 'English-speaking support', 'desc' => 'Our 24/7 team speaks English, so tourists and foreign drivers are understood.' ),
 	);
+	if ( 'en' !== $lang && function_exists( 'road_aid_city_service_catalog_i18n' ) ) {
+		$catalog = array_merge( $catalog, road_aid_city_service_catalog_i18n( $lang ) );
+	}
+	return $catalog;
 }
 
 /**
@@ -1006,11 +1010,20 @@ function road_aid_get_city_landing( $post_id = null ) {
 		return null;
 	}
 	$slug = get_post_field( 'post_name', $post_id );
-	$all  = road_aid_city_landings();
-	if ( ! $slug || ! isset( $all[ $slug ] ) ) {
+	if ( ! $slug ) {
 		return null;
 	}
-	$data         = $all[ $slug ];
+	$all = road_aid_city_landings();
+	if ( isset( $all[ $slug ] ) ) {
+		$data           = $all[ $slug ];
+		$data['lang']   = 'en';
+		$data['source'] = $slug;
+	} else {
+		$data = function_exists( 'road_aid_get_city_translation' ) ? road_aid_get_city_translation( $slug ) : null;
+		if ( ! $data ) {
+			return null;
+		}
+	}
 	$data['slug'] = $slug;
 	return $data;
 }
@@ -1058,7 +1071,8 @@ function road_aid_city_landing_template( $template ) {
 	if ( is_page() ) {
 		$slug = get_post_field( 'post_name', get_queried_object_id() );
 		$file = '';
-		if ( $slug && array_key_exists( $slug, road_aid_city_landings() ) ) {
+		$is_translation = function_exists( 'road_aid_city_landing_translations' ) && array_key_exists( $slug, road_aid_city_landing_translations() );
+		if ( $slug && ( array_key_exists( $slug, road_aid_city_landings() ) || $is_translation ) ) {
 			$file = 'page-city-landing.php';
 		} elseif ( road_aid_service_areas_slug() === $slug ) {
 			$file = 'page-service-areas.php';
@@ -1128,7 +1142,7 @@ add_filter( 'wpseo_opengraph_desc', 'road_aid_city_landing_metadesc', 25 );
  * @return string
  */
 function road_aid_service_areas_meta() {
-	return 'Road Aid Europe service areas: 24/7 roadside assistance and towing in Saranda, Ksamil, Tirana, Tirana Airport, Vlora, Durrës and across Albania.';
+	return 'Road Aid Europe service areas: 24/7 roadside assistance and towing in Tirana, Durrës, Vlora, Saranda, Ksamil, Himarë, Shkodër, Berat, Gjirokastër, Korçë and across Albania.';
 }
 
 /**
@@ -1144,7 +1158,8 @@ function road_aid_city_landing_schema() {
 
 	if ( $city ) {
 		$url     = get_permalink();
-		$catalog = road_aid_city_service_catalog();
+		$catalog = road_aid_city_service_catalog( $city['lang'] );
+		$ui      = road_aid_city_ui( $city['lang'] );
 		$area    = array(
 			'@type' => 'City',
 			'name'  => isset( $city['locality'] ) ? $city['locality'] : $city['city'],
@@ -1179,7 +1194,7 @@ function road_aid_city_landing_schema() {
 				'@type'       => 'Offer',
 				'itemOffered' => array(
 					'@type'       => 'Service',
-					'name'        => $catalog[ $key ]['name'] . ' in ' . $city['short'],
+					'name'        => sprintf( $ui['service_in'], $catalog[ $key ]['name'], $city['short'] ),
 					'description' => $catalog[ $key ]['desc'],
 				),
 			);
@@ -1189,8 +1204,9 @@ function road_aid_city_landing_schema() {
 			'@context'    => 'https://schema.org',
 			'@type'       => 'Service',
 			'@id'         => $url . '#service',
-			'name'        => '24/7 Roadside Assistance in ' . $city['short'],
-			'serviceType' => 'Roadside assistance and towing',
+			'name'        => sprintf( $ui['service_name'], $city['short'] ),
+			'serviceType' => $ui['service_type'],
+			'inLanguage'  => 'sq' === $city['lang'] ? 'sq-AL' : $city['lang'],
 			'description' => $city['meta'],
 			'url'         => $url,
 			'provider'    => array( '@id' => home_url( '/#organization' ) ),
@@ -1213,7 +1229,7 @@ function road_aid_city_landing_schema() {
 			),
 			'hasOfferCatalog' => array(
 				'@type'           => 'OfferCatalog',
-				'name'            => 'Roadside assistance services in ' . $city['short'],
+				'name'            => sprintf( $ui['offer_catalog'], $city['short'] ),
 				'itemListElement' => $offers,
 			),
 		);
@@ -1234,6 +1250,7 @@ function road_aid_city_landing_schema() {
 			'@context'   => 'https://schema.org',
 			'@type'      => 'FAQPage',
 			'@id'        => $url . '#faq',
+			'inLanguage' => 'sq' === $city['lang'] ? 'sq-AL' : $city['lang'],
 			'mainEntity' => $faq_items,
 		);
 		echo '<script type="application/ld+json">' . wp_json_encode( $faq, $flags ) . '</script>' . "\n";
@@ -1303,6 +1320,10 @@ function road_aid_city_landing_styles() {
 .city-landing .city-final{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .city-landing .city-final h2{margin:0}
 .city-landing .area-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:22px}
+.city-landing .city-langs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:14px 0 0;font-size:13px}
+.city-landing .city-langs span{color:var(--muted,rgba(255,255,255,.7))}
+.city-landing .city-langs a{color:var(--brand,#D32F2F);text-decoration:none;font-weight:600}
+.city-landing .city-langs b{font-weight:700}
 .city-landing .area-group-title{font-size:18px;margin:6px 0 12px}
 .city-landing .area-card{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit}
 .city-landing .area-card b{font-size:16px}
@@ -1314,3 +1335,176 @@ function road_aid_city_landing_styles() {
 	<?php
 }
 add_action( 'wp_head', 'road_aid_city_landing_styles', 20 );
+
+
+/**
+ * Link to a city landing in the requested language when a translation exists.
+ *
+ * @param string $slug English landing slug.
+ * @param string $lang Language code.
+ * @return array{url:string, label:string}
+ */
+function road_aid_city_link_for_lang( $slug, $lang ) {
+	$all   = road_aid_city_landings();
+	$group = function_exists( 'road_aid_city_translation_group' ) ? road_aid_city_translation_group( $slug ) : array( 'en' => $slug );
+	if ( 'en' !== $lang && isset( $group[ $lang ] ) ) {
+		$t = road_aid_get_city_translation( $group[ $lang ] );
+		return array(
+			'url'   => road_aid_city_landing_url( $group[ $lang ] ),
+			'label' => $t['h1'],
+		);
+	}
+	$labels = array( 'es' => 'Asistencia en carretera en %s' );
+	if ( 'en' === $lang ) {
+		$label = $all[ $slug ]['h1'];
+	} elseif ( isset( $labels[ $lang ] ) ) {
+		$label = sprintf( $labels[ $lang ], $all[ $slug ]['short'] );
+	} else {
+		$ui    = road_aid_city_ui( $lang );
+		$label = sprintf( $ui['city_link'], $all[ $slug ]['short'] );
+	}
+	return array(
+		'url'   => road_aid_city_landing_url( $slug ),
+		'label' => $label,
+	);
+}
+
+/**
+ * Turn the homepage "Cities we cover" list into links to the city landings.
+ *
+ * @param string $html Homepage HTML.
+ * @return string
+ */
+function road_aid_link_home_coverage_cities( $html ) {
+	if ( ! preg_match( '/<ul class="mock-coverage-cities">(.*?)<\/ul>/s', $html, $m, PREG_OFFSET_CAPTURE ) ) {
+		return $html;
+	}
+	$lang  = function_exists( 'road_aid_get_current_lang' ) ? road_aid_get_current_lang() : 'en';
+	$map   = road_aid_city_landing_slugs_by_name();
+	$names = array();
+	preg_match_all( '/<li>\s*([^<]+?)\s*<\/li>/', $m[1][0], $items );
+	foreach ( $items[1] as $name ) {
+		$names[] = html_entity_decode( $name );
+	}
+	foreach ( array( 'Himara', 'Pogradec', 'Permet', 'Theth' ) as $extra ) {
+		if ( ! in_array( $extra, $names, true ) ) {
+			$names[] = $extra;
+		}
+	}
+	$list = '';
+	foreach ( $names as $name ) {
+		if ( isset( $map[ $name ] ) ) {
+			$link  = road_aid_city_link_for_lang( $map[ $name ], $lang );
+			$list .= '<li><a href="' . esc_url( $link['url'] ) . '" title="' . esc_attr( $link['label'] ) . '">' . esc_html( $name ) . '</a></li>';
+		} else {
+			$list .= '<li>' . esc_html( $name ) . '</li>';
+		}
+	}
+	$labels = array(
+		'en' => 'All service areas',
+		'sq' => 'Të gjitha zonat e shërbimit',
+		'it' => 'Tutte le zone servite',
+		'es' => 'Todas las zonas de servicio',
+		'de' => 'Alle Einsatzgebiete',
+	);
+	$all_label = isset( $labels[ $lang ] ) ? $labels[ $lang ] : $labels['en'];
+	$replacement = '<ul class="mock-coverage-cities">' . $list . '</ul>'
+		. '<p class="mock-coverage-all"><a href="' . esc_url( road_aid_city_landing_url( road_aid_service_areas_slug() ) ) . '">' . esc_html( $all_label ) . ' →</a></p>'
+		. '<style>.mock-coverage-cities a{color:inherit;text-decoration:none}.mock-coverage-cities a:hover{color:var(--brand,#D32F2F);text-decoration:underline}.mock-coverage-all{margin:12px 0 0;font-size:14px;font-weight:600}.mock-coverage-all a{color:var(--brand,#D32F2F);text-decoration:none}.mock-coverage-all a:hover{text-decoration:underline}</style>';
+	return substr( $html, 0, $m[0][1] ) . $replacement . substr( $html, $m[0][1] + strlen( $m[0][0] ) );
+}
+
+/**
+ * Name variants used to spot city mentions in blog posts.
+ *
+ * @return array<string, string[]>
+ */
+function road_aid_city_name_variants() {
+	return array(
+		'roadside-assistance-tirana'         => array( 'Tirana', 'Tiranë', 'Tiranes', 'Tiranës' ),
+		'roadside-assistance-tirana-airport' => array( 'Rinas', 'Tirana Airport', 'Tirana International Airport', 'Aeroporti i Rinasit', 'aeroporto di Tirana', 'Flughafen Tirana' ),
+		'roadside-assistance-durres'         => array( 'Durres', 'Durrës', 'Durazzo' ),
+		'roadside-assistance-vlora'          => array( 'Vlora', 'Vlorë', 'Vlore', 'Valona', 'Llogara' ),
+		'roadside-assistance-saranda'        => array( 'Saranda', 'Sarandë', 'Sarande' ),
+		'roadside-assistance-ksamil'         => array( 'Ksamil', 'Butrint', 'Butrinto' ),
+		'roadside-assistance-himara'         => array( 'Himara', 'Himarë', 'Himare', 'Dhërmi', 'Dhermi' ),
+		'roadside-assistance-shkoder'        => array( 'Shkoder', 'Shkodër', 'Shkodra', 'Scutari' ),
+		'roadside-assistance-lezhe'          => array( 'Lezhe', 'Lezhë', 'Shëngjin', 'Shengjin' ),
+		'roadside-assistance-theth'          => array( 'Theth' ),
+		'roadside-assistance-kukes'          => array( 'Kukes', 'Kukës', 'Rruga e Kombit' ),
+		'roadside-assistance-elbasan'        => array( 'Elbasan' ),
+		'roadside-assistance-korce'          => array( 'Korce', 'Korçë', 'Korça', 'Korca' ),
+		'roadside-assistance-pogradec'       => array( 'Pogradec', 'Ohrid' ),
+		'roadside-assistance-berat'          => array( 'Berat' ),
+		'roadside-assistance-fier'           => array( 'Fier' ),
+		'roadside-assistance-gjirokaster'    => array( 'Gjirokaster', 'Gjirokastër', 'Gjirokastra', 'Argirocastro', 'Kakavijë', 'Kakavija' ),
+		'roadside-assistance-permet'         => array( 'Permet', 'Përmet', 'Vjosa' ),
+	);
+}
+
+/**
+ * Append "roadside assistance near you" links to blog posts, led by the cities the post mentions.
+ *
+ * @param string $content Post content.
+ * @return string
+ */
+function road_aid_blog_city_links( $content ) {
+	if ( ! is_singular( 'post' ) || ! in_the_loop() || ! is_main_query() ) {
+		return $content;
+	}
+	$lang = get_post_meta( get_the_ID(), '_rae_lang', true );
+	$lang = $lang ? $lang : 'en';
+	$text = wp_strip_all_tags( $content . ' ' . get_the_title() );
+	$hits = array();
+	foreach ( road_aid_city_name_variants() as $slug => $variants ) {
+		foreach ( $variants as $variant ) {
+			if ( preg_match( '/(*UCP)\b' . preg_quote( $variant, '/' ) . '\b/iu', $text ) ) {
+				$hits[] = $slug;
+				break;
+			}
+		}
+	}
+	$defaults = array( 'roadside-assistance-tirana', 'roadside-assistance-saranda', 'roadside-assistance-vlora', 'roadside-assistance-durres', 'roadside-assistance-ksamil', 'roadside-assistance-himara' );
+	$slugs    = array_slice( array_values( array_unique( array_merge( $hits, $defaults ) ) ), 0, max( 6, min( count( $hits ), 8 ) ) );
+
+	$headings = array(
+		'en' => 'Roadside assistance near you',
+		'sq' => 'Asistencë rrugore pranë jush',
+		'it' => 'Soccorso stradale vicino a te',
+		'es' => 'Asistencia en carretera cerca de ti',
+		'de' => 'Pannenhilfe in Ihrer Nähe',
+	);
+	$intros = array(
+		'en' => 'Local pages with roads, common breakdowns and answers for each area:',
+		'sq' => 'Faqe lokale me rrugët, defektet më të shpeshta dhe përgjigje për çdo zonë:',
+		'it' => 'Pagine locali con strade, guasti più comuni e risposte per ogni zona:',
+		'es' => 'Páginas locales con carreteras, averías habituales y respuestas para cada zona:',
+		'de' => 'Lokale Seiten mit Straßen, typischen Pannen und Antworten für jede Region:',
+	);
+	$all_labels = array(
+		'en' => 'All service areas',
+		'sq' => 'Të gjitha zonat e shërbimit',
+		'it' => 'Tutte le zone servite',
+		'es' => 'Todas las zonas de servicio',
+		'de' => 'Alle Einsatzgebiete',
+	);
+	$l = isset( $headings[ $lang ] ) ? $lang : 'en';
+
+	$links = '';
+	foreach ( $slugs as $slug ) {
+		$link   = road_aid_city_link_for_lang( $slug, $lang );
+		$links .= '<li><a href="' . esc_url( $link['url'] ) . '">' . esc_html( $link['label'] ) . '</a></li>';
+	}
+	$links .= '<li><a href="' . esc_url( road_aid_city_landing_url( road_aid_service_areas_slug() ) ) . '">' . esc_html( $all_labels[ $l ] ) . ' →</a></li>';
+
+	return $content
+		. '<aside class="rae-blog-cities" aria-label="' . esc_attr( $headings[ $l ] ) . '">'
+		. '<h2>' . esc_html( $headings[ $l ] ) . '</h2>'
+		. '<p>' . esc_html( $intros[ $l ] ) . '</p>'
+		. '<ul>' . $links . '</ul>'
+		. '</aside>'
+		. '<style>.rae-blog-cities{margin:36px 0 8px;padding:20px 22px;border:1px solid var(--line,rgba(0,0,0,.1));border-radius:16px}.rae-blog-cities h2{margin:0 0 6px;font-size:1.2rem}.rae-blog-cities p{margin:0 0 12px}.rae-blog-cities ul{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}.rae-blog-cities li{margin:0}.rae-blog-cities a{display:inline-flex;padding:7px 12px;border-radius:999px;border:1px solid var(--line,rgba(0,0,0,.14));text-decoration:none;font-size:14px}.rae-blog-cities a:hover{border-color:var(--brand,#D32F2F)}</style>';
+}
+add_filter( 'the_content', 'road_aid_blog_city_links', 30 );
+
+require_once __DIR__ . '/city-landings-i18n.php';
