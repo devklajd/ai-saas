@@ -113,8 +113,8 @@ function road_aid_city_landings() {
 					'a' => 'In many cases, yes. Ask our team about a replacement car when you call; availability depends on the season and the vehicle type you need.',
 				),
 			),
-			'nearby'    => array( 'roadside-assistance-ksamil', 'roadside-assistance-vlora' ),
-			'nearby_text' => array( 'Himarë', 'Gjirokastër', 'Delvina', 'Konispol' ),
+			'nearby'    => array( 'roadside-assistance-ksamil', 'roadside-assistance-himara', 'roadside-assistance-gjirokaster', 'roadside-assistance-vlora' ),
+			'nearby_text' => array( 'Delvinë', 'Konispol', 'Lukovë' ),
 		),
 
 		'roadside-assistance-ksamil' => array(
@@ -164,8 +164,8 @@ function road_aid_city_landings() {
 					'a' => 'Yes. Our team speaks English and is used to helping foreign drivers and rental car customers in Ksamil every summer.',
 				),
 			),
-			'nearby'    => array( 'roadside-assistance-saranda', 'roadside-assistance-vlora' ),
-			'nearby_text' => array( 'Butrint', 'Konispol', 'Himarë' ),
+			'nearby'    => array( 'roadside-assistance-saranda', 'roadside-assistance-himara', 'roadside-assistance-gjirokaster' ),
+			'nearby_text' => array( 'Butrint', 'Konispol' ),
 		),
 
 		'roadside-assistance-tirana' => array(
@@ -216,8 +216,8 @@ function road_aid_city_landings() {
 					'a' => 'Yes, subject to availability. A replacement car keeps you moving while your own vehicle is being repaired. Ask our team when you call.',
 				),
 			),
-			'nearby'    => array( 'roadside-assistance-tirana-airport', 'roadside-assistance-durres' ),
-			'nearby_text' => array( 'Elbasan', 'Krujë', 'Vorë', 'Kamëz' ),
+			'nearby'    => array( 'roadside-assistance-tirana-airport', 'roadside-assistance-durres', 'roadside-assistance-elbasan' ),
+			'nearby_text' => array( 'Krujë', 'Vorë', 'Kamëz' ),
 		),
 
 		'roadside-assistance-tirana-airport' => array(
@@ -274,7 +274,7 @@ function road_aid_city_landings() {
 					'a' => 'Yes. Flights land at all hours, so our team is available 24/7, including late-night arrivals.',
 				),
 			),
-			'nearby'    => array( 'roadside-assistance-tirana', 'roadside-assistance-durres' ),
+			'nearby'    => array( 'roadside-assistance-tirana', 'roadside-assistance-durres', 'roadside-assistance-lezhe' ),
 			'nearby_text' => array( 'Rinas', 'Vorë', 'Fushë-Krujë' ),
 		),
 
@@ -325,8 +325,8 @@ function road_aid_city_landings() {
 					'a' => 'Yes. We can tow to a local workshop in Vlora or arrange longer transport to Fier, Tirana or another city of your choice.',
 				),
 			),
-			'nearby'    => array( 'roadside-assistance-saranda', 'roadside-assistance-durres' ),
-			'nearby_text' => array( 'Orikum', 'Dhërmi', 'Himarë', 'Fier' ),
+			'nearby'    => array( 'roadside-assistance-himara', 'roadside-assistance-fier', 'roadside-assistance-saranda', 'roadside-assistance-durres' ),
+			'nearby_text' => array( 'Orikum', 'Dhërmi', 'Radhimë' ),
 		),
 
 		'roadside-assistance-durres' => array(
@@ -376,8 +376,620 @@ function road_aid_city_landings() {
 					'a' => 'Yes. Road Aid Europe works 24/7 in Durrës, including nights, weekends and public holidays.',
 				),
 			),
-			'nearby'    => array( 'roadside-assistance-tirana', 'roadside-assistance-tirana-airport' ),
-			'nearby_text' => array( 'Golem', 'Kavajë', 'Shijak', 'Fier' ),
+			'nearby'    => array( 'roadside-assistance-tirana', 'roadside-assistance-tirana-airport', 'roadside-assistance-fier' ),
+			'nearby_text' => array( 'Golem', 'Kavajë', 'Shijak' ),
+		),
+
+		'roadside-assistance-shkoder' => array(
+			'city'      => 'Shkoder',
+			'short'     => 'Shkodër',
+			'region'    => 'Shkodër County, northern Albania',
+			'h1'        => 'Roadside Assistance in Shkodër',
+			'lead'      => '24/7 towing, breakdown help and English-speaking support in Shkodër, around the lake and on the roads to Montenegro and the Alps.',
+			'seo_title' => 'Roadside Assistance Shkoder 24/7 | Tow Truck Shkodër | Road Aid Europe',
+			'meta'      => 'Car broken down in Shkodër? Road Aid Europe sends 24/7 towing, jump-starts, tire changes, fuel and lockout help in Shkodër, Velipojë and on the road to Montenegro.',
+			'geo'       => array( 42.0693, 19.5126 ),
+			'intro'     => array(
+				'Shkodër is the main city of northern Albania and the crossroads for drivers coming from Montenegro, heading south to Tirana or up into the Albanian Alps. Its flat streets are full of bicycles, and the roads out of the city lead quickly to border queues, lake shores and mountain passes, so a breakdown here can happen in very different settings.',
+				'Road Aid Europe dispatches roadside help in Shkodër 24 hours a day. Call us, share your location and we send the nearest partner technician or tow truck. Our team speaks English, so foreign drivers, rental customers and travellers on their way to Theth or Montenegro get clear answers and updates.',
+			),
+			'local_title' => 'Where we help around Shkodër',
+			'local'     => array(
+				'Shkodër city centre, the pedestrian area around Rruga Kolë Idromeno and residential districts',
+				'The road to Rozafa Castle and the Buna and Drin bridges',
+				'The SH1 north to Koplik and the Hani i Hotit border crossing with Montenegro',
+				'The lake road towards Shirokë and Zogaj, and the Muriqan border crossing',
+				'The road to Velipojë beach and the SH1 south towards Lezhë and Tirana',
+			),
+			'scenarios_title' => 'Common breakdowns we see in Shkodër',
+			'scenarios' => array(
+				'Cars that overheat or will not restart in long summer queues at the border',
+				'Brake and clutch problems after the mountain drive back from Theth',
+				'Punctures on rural roads around the lake and towards Velipojë',
+				'Winter flooding on low roads that leaves cars stranded',
+			),
+			'focus'     => array( 'towing', 'jumpstart', 'tire', 'fuel', 'lockout', 'accident', 'repair', 'replacement', 'english' ),
+			'faq'       => array(
+				array(
+					'q' => 'Do you provide 24/7 roadside assistance in Shkodër?',
+					'a' => 'Yes. Road Aid Europe takes calls 24 hours a day, 7 days a week, and dispatches towing and roadside help to Shkodër and the surrounding area at any time.',
+				),
+				array(
+					'q' => 'Can you help if I break down near the Montenegro border?',
+					'a' => 'Yes. We cover the roads to Hani i Hotit and Muriqan on the Albanian side. Tell us which side of the border you are on and how far from the checkpoint, and we send help or arrange towing back to Shkodër.',
+				),
+				array(
+					'q' => 'Can you tow my car from Shkodër to Tirana?',
+					'a' => 'Yes. We can tow to a workshop in Shkodër or arrange transport to Tirana or another city if that is where you want the car repaired.',
+				),
+				array(
+					'q' => 'Do you help foreign drivers and rental cars in Shkodër?',
+					'a' => 'Yes. Our team speaks English and regularly helps tourists, rental customers and drivers passing through on their way to Montenegro or the Alps.',
+				),
+			),
+			'nearby'    => array( 'roadside-assistance-lezhe', 'roadside-assistance-theth', 'roadside-assistance-tirana' ),
+			'nearby_text' => array( 'Koplik', 'Velipojë', 'Vau i Dejës', 'Hani i Hotit' ),
+		),
+
+		'roadside-assistance-lezhe' => array(
+			'city'      => 'Lezhe',
+			'short'     => 'Lezhë',
+			'region'    => 'Lezhë County, northern Albania',
+			'h1'        => 'Roadside Assistance in Lezhë',
+			'lead'      => '24/7 towing and breakdown help in Lezhë, Shëngjin and on the SH1 and A1 junction between Tirana, Shkodër and Kosovo.',
+			'seo_title' => 'Roadside Assistance Lezhe 24/7 | Tow Truck Lezhë & Shëngjin | Road Aid Europe',
+			'meta'      => 'Breakdown in Lezhë or Shëngjin? Road Aid Europe helps 24/7 with towing, jump-starts, punctures, fuel and lockouts on the SH1 and the road to Kosovo. Call now.',
+			'geo'       => array( 41.7836, 19.6436 ),
+			'intro'     => array(
+				'Lezhë sits where Albania\'s main north–south road meets the routes to the coast and to Kosovo. Traffic between Tirana and Shkodër, summer visitors heading to Shëngjin beach and drivers turning onto the Rruga e Kombit motorway at Milot all pass through here, which makes it one of the busiest stretches of road in the north.',
+				'Road Aid Europe sends roadside help to Lezhë around the clock. Whether you have a flat battery in Shëngjin, a puncture on the SH1 or need a tow after an accident, call us with your location and direction of travel and we dispatch the nearest partner to you.',
+			),
+			'local_title' => 'Where we help around Lezhë',
+			'local'     => array(
+				'Lezhë town centre and the Skanderbeg Memorial area',
+				'The SH1 between Laç, Lezhë and Shkodër',
+				'Shëngjin port, the beach strip and the road to Rana e Hedhun',
+				'The Kune–Vain lagoon road and Tale beach',
+				'The Milot junction and the start of the A1 motorway towards Kukës and Kosovo',
+			),
+			'scenarios_title' => 'Typical situations we handle in Lezhë',
+			'scenarios' => array(
+				'Breakdowns and minor collisions in heavy traffic on the SH1',
+				'Flat batteries and lockouts at Shëngjin beach car parks',
+				'Overheating at the start of the long climb on the A1 towards Kukës',
+				'Punctures on beach access roads and rural lanes',
+			),
+			'focus'     => array( 'towing', 'jumpstart', 'tire', 'accident', 'fuel', 'lockout', 'repair', 'replacement', 'english' ),
+			'faq'       => array(
+				array(
+					'q' => 'Is roadside assistance available 24/7 in Lezhë?',
+					'a' => 'Yes. You can call Road Aid Europe at any hour. We dispatch help to Lezhë, Shëngjin and the main roads around them day and night.',
+				),
+				array(
+					'q' => 'What should I do if I break down on the SH1 near Lezhë?',
+					'a' => 'Pull over as far as you safely can, switch on your hazard lights, wear a reflective vest, place the warning triangle and call us with your direction of travel and the nearest town or landmark.',
+				),
+				array(
+					'q' => 'Do you cover Shëngjin beach?',
+					'a' => 'Yes. Shëngjin and the nearby beaches are part of our Lezhë service area, including the port and the beach car parks.',
+				),
+				array(
+					'q' => 'Can you tow my car from Lezhë to Tirana or Shkodër?',
+					'a' => 'Yes. We can take the car to a local workshop or arrange transport to Tirana, Shkodër or another city of your choice.',
+				),
+			),
+			'nearby'    => array( 'roadside-assistance-shkoder', 'roadside-assistance-kukes', 'roadside-assistance-tirana-airport' ),
+			'nearby_text' => array( 'Shëngjin', 'Milot', 'Laç', 'Rubik' ),
+		),
+
+		'roadside-assistance-theth' => array(
+			'city'      => 'Theth',
+			'short'     => 'Theth',
+			'region'    => 'Albanian Alps, Shkodër County',
+			'h1'        => 'Roadside Assistance in Theth',
+			'lead'      => 'Breakdown help and towing on the mountain road to Theth National Park, from Koplik and Boga over the Qafa e Thorës pass.',
+			'seo_title' => 'Roadside Assistance Theth | Tow Truck Albanian Alps | Road Aid Europe',
+			'meta'      => 'Car problem on the road to Theth? Road Aid Europe helps 24/7 with towing, punctures, flat batteries and recovery between Shkodër, Boga and Theth National Park.',
+			'geo'       => array( 42.3953, 19.7744 ),
+			'intro'     => array(
+				'Theth is one of the most visited places in the Albanian Alps, and the drive there is part of the adventure. The road climbs from the Shkodër plain through Koplik and Boga to the Qafa e Thorës pass before dropping in tight hairpins into the valley. It is now asphalted, but it is steep, narrow in places and far from the nearest workshop.',
+				'Road Aid Europe dispatches recovery to the Theth road and the national park area. Because of the distances, help takes longer to arrive than in the city, so call us as early as possible and share your location while you still have mobile signal. We send the nearest suitable vehicle and arrange towing back to Shkodër if the car cannot be fixed on the spot.',
+			),
+			'local_title' => 'Where we help on the Theth route',
+			'local'     => array(
+				'The SH1 from Shkodër to Koplik and the turn-off towards Boga',
+				'Boga village and the climb to the Qafa e Thorës pass',
+				'The hairpin descent into the Theth valley',
+				'Theth village, guesthouse car parks and the roads to the Blue Eye trailhead and Grunas',
+				'The Shkodër lake shore section at the start of the route',
+			),
+			'scenarios_title' => 'Common problems on the Theth road',
+			'scenarios' => array(
+				'Overheated brakes or a burning clutch on the long descent and climb',
+				'Punctures and wheel damage from rocks and road edges',
+				'Low cars scraping or getting stuck on rough parking areas and side tracks',
+				'Snow, ice and rockfall outside summer, when the pass can close',
+			),
+			'focus'     => array( 'towing', 'tire', 'jumpstart', 'accident', 'fuel', 'repair', 'replacement', 'lockout', 'english' ),
+			'faq'       => array(
+				array(
+					'q' => 'Can a tow truck reach Theth?',
+					'a' => 'Yes. The road to Theth is asphalted and recovery vehicles can reach the valley. Arrival takes longer than in a city because of the distance and the mountain road, and we give you an estimated time when you call.',
+				),
+				array(
+					'q' => 'There is little mobile signal near Theth. What should I do?',
+					'a' => 'If you notice a problem, call us before you lose signal and send your location. If you are already without signal, walk to the nearest point with coverage or ask a guesthouse to call us for you.',
+				),
+				array(
+					'q' => 'Is the Theth road open all year?',
+					'a' => 'In winter and early spring the Qafa e Thorës pass can be closed or dangerous because of snow and ice. Check conditions before you travel, and use winter tires or chains when required.',
+				),
+				array(
+					'q' => 'Where will my car be repaired if it breaks down in Theth?',
+					'a' => 'Theth has no full workshops, so cars that cannot be fixed on the spot are usually towed to a trusted workshop in Shkodër.',
+				),
+			),
+			'nearby'    => array( 'roadside-assistance-shkoder', 'roadside-assistance-lezhe' ),
+			'nearby_text' => array( 'Boga', 'Koplik', 'Razëm' ),
+		),
+
+		'roadside-assistance-kukes' => array(
+			'city'      => 'Kukes',
+			'short'     => 'Kukës',
+			'region'    => 'Kukës County, north-east Albania',
+			'h1'        => 'Roadside Assistance in Kukës',
+			'lead'      => '24/7 towing and breakdown help in Kukës and on the A1 Rruga e Kombit motorway between Durrës and the Morinë border with Kosovo.',
+			'seo_title' => 'Roadside Assistance Kukes 24/7 | A1 Motorway Tow Truck | Road Aid Europe',
+			'meta'      => 'Broken down in Kukës or on the A1 to Kosovo? Road Aid Europe sends 24/7 towing, jump-starts, tire changes and fuel to Kukës, Kalimash and the Morinë border.',
+			'geo'       => array( 42.0769, 20.4219 ),
+			'intro'     => array(
+				'Kukës is the gateway between Albania and Kosovo. The A1 motorway, known as Rruga e Kombit, links the coast to the Morinë border through long climbs, tunnels and remote mountain sections. In summer it carries heavy traffic from the diaspora and holidaymakers, and in winter it can be cold and snowy.',
+				'Road Aid Europe dispatches roadside help to Kukës and the A1 24 hours a day. If you break down on the motorway, call us with your direction of travel and the nearest tunnel, exit or kilometre sign, and we send the nearest partner tow truck or technician.',
+			),
+			'local_title' => 'Where we help around Kukës',
+			'local'     => array(
+				'Kukës town, the lake shore and the area around the Drin bridges',
+				'The A1 motorway between Milot, Rrëshen, Kalimash and Kukës',
+				'The Kalimash tunnel and the mountain sections of Rruga e Kombit',
+				'The Morinë border crossing with Kosovo',
+				'Roads towards Has, Krumë and Tropojë',
+			),
+			'scenarios_title' => 'Common breakdowns around Kukës',
+			'scenarios' => array(
+				'Overheating on the long climbs of the A1 in summer',
+				'Cars that stall in queues at the Morinë border',
+				'Flat batteries and diesel problems in cold winter mornings',
+				'Long-distance trips where the car needs towing to a city workshop',
+			),
+			'focus'     => array( 'towing', 'jumpstart', 'fuel', 'tire', 'accident', 'repair', 'replacement', 'lockout', 'english' ),
+			'faq'       => array(
+				array(
+					'q' => 'Do you cover the A1 motorway (Rruga e Kombit) to Kosovo?',
+					'a' => 'Yes. We dispatch help along the A1 between Milot and the Morinë border, including the tunnel and mountain sections around Kalimash.',
+				),
+				array(
+					'q' => 'What should I tell you if I break down on the A1?',
+					'a' => 'Tell us your direction of travel, the nearest exit, tunnel or kilometre marker and the type of car. If you can, send your location from your phone. Stay behind the barrier while you wait.',
+				),
+				array(
+					'q' => 'Can you tow my car from Kukës to Tirana?',
+					'a' => 'Yes. We can tow to a workshop in Kukës or arrange longer transport to Tirana, Durrës or another city.',
+				),
+				array(
+					'q' => 'Is your Kukës service available at night and in winter?',
+					'a' => 'Yes. We take calls 24/7 all year. In snow or ice, arrival times can be longer, and we keep you updated while help is on the way.',
+				),
+			),
+			'nearby'    => array( 'roadside-assistance-lezhe', 'roadside-assistance-shkoder', 'roadside-assistance-tirana' ),
+			'nearby_text' => array( 'Morinë', 'Kalimash', 'Krumë', 'Tropojë' ),
+		),
+
+		'roadside-assistance-elbasan' => array(
+			'city'      => 'Elbasan',
+			'short'     => 'Elbasan',
+			'region'    => 'Elbasan County, central Albania',
+			'h1'        => 'Roadside Assistance in Elbasan',
+			'lead'      => '24/7 towing and breakdown help in Elbasan, on the Tirana–Elbasan road and on the route east to Lake Ohrid and North Macedonia.',
+			'seo_title' => 'Roadside Assistance Elbasan 24/7 | Tow Truck Elbasan | Road Aid Europe',
+			'meta'      => 'Need a tow truck in Elbasan? Road Aid Europe helps 24/7 with towing, jump-starts, tire changes, fuel and lockouts in Elbasan and on the Tirana–Elbasan road.',
+			'geo'       => array( 41.1125, 20.0822 ),
+			'intro'     => array(
+				'Elbasan is a major city in central Albania and a key stop on the old Via Egnatia route. Drivers pass through on the way from Tirana to Lake Ohrid, Pogradec, Korçë and the Qafë Thanë border with North Macedonia, and the city itself has busy streets and a large industrial area with heavy truck traffic.',
+				'Road Aid Europe dispatches roadside help to Elbasan 24 hours a day. Call us with your location and we send the nearest partner tow truck or technician, whether you are in the city centre, on the Tirana road or on the way east through the Shkumbin valley.',
+			),
+			'local_title' => 'Where we help around Elbasan',
+			'local'     => array(
+				'Elbasan city centre, the castle area and residential districts',
+				'The Tirana–Elbasan road, including the tunnel section',
+				'The Shkumbin valley road east to Librazhd and the Qafë Thanë border',
+				'The industrial zone and the road to Cërrik and Gramsh',
+				'The road west towards Peqin and the coast',
+			),
+			'scenarios_title' => 'Common breakdowns in Elbasan',
+			'scenarios' => array(
+				'Overheating on the climb between Tirana and Elbasan',
+				'Punctures and wheel damage on busy roads with heavy truck traffic',
+				'Cars that will not start after standing in the summer heat',
+				'Collisions on the main roads where the car cannot be driven',
+			),
+			'focus'     => array( 'towing', 'jumpstart', 'tire', 'accident', 'fuel', 'lockout', 'repair', 'replacement', 'english' ),
+			'faq'       => array(
+				array(
+					'q' => 'Do you provide 24/7 roadside assistance in Elbasan?',
+					'a' => 'Yes. Road Aid Europe takes calls 24 hours a day and dispatches help to Elbasan and the surrounding roads at any time.',
+				),
+				array(
+					'q' => 'Do you cover the road between Tirana and Elbasan?',
+					'a' => 'Yes. The Tirana–Elbasan road is one of the routes we cover most often, in both directions.',
+				),
+				array(
+					'q' => 'Can you help on the way to Lake Ohrid or North Macedonia?',
+					'a' => 'Yes. We cover the road east through Librazhd to the Qafë Thanë border and on to Pogradec on the Albanian side.',
+				),
+				array(
+					'q' => 'Can you tow my car from Elbasan to Tirana?',
+					'a' => 'Yes. We can tow to a local workshop in Elbasan or arrange transport to Tirana or another city.',
+				),
+			),
+			'nearby'    => array( 'roadside-assistance-tirana', 'roadside-assistance-pogradec', 'roadside-assistance-berat' ),
+			'nearby_text' => array( 'Librazhd', 'Cërrik', 'Gramsh', 'Peqin' ),
+		),
+
+		'roadside-assistance-korce' => array(
+			'city'      => 'Korce',
+			'short'     => 'Korçë',
+			'region'    => 'Korçë County, south-east Albania',
+			'h1'        => 'Roadside Assistance in Korçë',
+			'lead'      => '24/7 towing and breakdown help in Korçë, Voskopojë and Dardhë, and on the roads to the Kapshticë border with Greece.',
+			'seo_title' => 'Roadside Assistance Korce 24/7 | Tow Truck Korçë | Road Aid Europe',
+			'meta'      => 'Breakdown in Korçë? Road Aid Europe sends 24/7 towing, jump-starts, tire changes, fuel and lockout help in Korçë, Voskopojë, Dardhë and towards Kapshticë.',
+			'geo'       => array( 40.6186, 20.7808 ),
+			'intro'     => array(
+				'Korçë is the main city of south-east Albania, set on a high plateau surrounded by mountains. It is a popular weekend and winter destination, with mountain villages like Voskopojë and Dardhë close by, and it is the first large Albanian city for many drivers entering from Greece at Kapshticë.',
+				'Road Aid Europe dispatches roadside help to Korçë 24 hours a day. Winters here are cold and snowy, so flat batteries, cars that will not start and slippery mountain roads are common. Call us with your location and we send the nearest partner technician or tow truck.',
+			),
+			'local_title' => 'Where we help around Korçë',
+			'local'     => array(
+				'Korçë city centre, the Old Bazaar area and residential districts',
+				'The mountain roads to Voskopojë and Dardhë',
+				'The road to Bilisht and the Kapshticë border crossing with Greece',
+				'The SH3 north towards Maliq and Pogradec',
+				'The SH75 south towards Ersekë and Leskovik',
+			),
+			'scenarios_title' => 'Common breakdowns in Korçë',
+			'scenarios' => array(
+				'Flat batteries and cars that will not start on cold winter mornings',
+				'Cars stuck or sliding on snowy roads to Voskopojë and Dardhë',
+				'Punctures on mountain and village roads',
+				'Breakdowns after long drives from Greece or Tirana',
+			),
+			'focus'     => array( 'jumpstart', 'towing', 'tire', 'fuel', 'lockout', 'accident', 'repair', 'replacement', 'english' ),
+			'faq'       => array(
+				array(
+					'q' => 'Do you provide roadside assistance in Korçë in winter?',
+					'a' => 'Yes. We work 24/7 all year. In snow and ice, arrival can take longer, especially in the mountain villages, and we keep you updated while help is on the way.',
+				),
+				array(
+					'q' => 'Can you help on the road to Voskopojë or Dardhë?',
+					'a' => 'Yes. Both villages are part of our Korçë service area. Share your exact location, as some roads have limited signs.',
+				),
+				array(
+					'q' => 'Do you cover the Kapshticë border with Greece?',
+					'a' => 'Yes. We cover the road through Bilisht to the Kapshticë crossing on the Albanian side.',
+				),
+				array(
+					'q' => 'Can you tow my car from Korçë to Tirana?',
+					'a' => 'Yes. We can tow to a workshop in Korçë or arrange longer transport to Tirana or another city.',
+				),
+			),
+			'nearby'    => array( 'roadside-assistance-pogradec', 'roadside-assistance-permet', 'roadside-assistance-elbasan' ),
+			'nearby_text' => array( 'Voskopojë', 'Dardhë', 'Bilisht', 'Ersekë' ),
+		),
+
+		'roadside-assistance-pogradec' => array(
+			'city'      => 'Pogradec',
+			'short'     => 'Pogradec',
+			'region'    => 'Lake Ohrid, Korçë County',
+			'h1'        => 'Roadside Assistance in Pogradec',
+			'lead'      => '24/7 towing and breakdown help in Pogradec, along the Lake Ohrid shore and on the roads to North Macedonia and Korçë.',
+			'seo_title' => 'Roadside Assistance Pogradec 24/7 | Lake Ohrid Tow Truck | Road Aid Europe',
+			'meta'      => 'Car broken down in Pogradec? Road Aid Europe helps 24/7 with towing, jump-starts, punctures, fuel and lockouts on Lake Ohrid, Tushemisht and Qafë Thanë.',
+			'geo'       => array( 40.9025, 20.6525 ),
+			'intro'     => array(
+				'Pogradec sits on the southern shore of Lake Ohrid and is one of Albania\'s favourite lake destinations. In summer the lakeside promenade, Drilon and Tushemisht fill with visitors, and the town is a crossing point for drivers going to and from North Macedonia.',
+				'Road Aid Europe sends roadside help to Pogradec around the clock. Whether your car will not start at a lakeside restaurant, you have a puncture on the road to Tushemisht or you need a tow on the way to Korçë, call us and we dispatch the nearest partner.',
+			),
+			'local_title' => 'Where we help around Pogradec',
+			'local'     => array(
+				'Pogradec town centre and the lakeside promenade',
+				'The lake road to Drilon, Tushemisht and the border with North Macedonia near Sveti Naum',
+				'The SH3 north along the lake to Lin and the Qafë Thanë border crossing',
+				'The SH3 south towards Maliq and Korçë',
+				'Villages and holiday homes along the lake shore',
+			),
+			'scenarios_title' => 'Typical situations we handle in Pogradec',
+			'scenarios' => array(
+				'Flat batteries and lockouts at lakeside car parks',
+				'Breakdowns in summer border traffic towards North Macedonia',
+				'Punctures on village roads around the lake',
+				'Cold-start problems in winter',
+			),
+			'focus'     => array( 'jumpstart', 'towing', 'tire', 'lockout', 'fuel', 'accident', 'repair', 'replacement', 'english' ),
+			'faq'       => array(
+				array(
+					'q' => 'Is roadside assistance available 24/7 in Pogradec?',
+					'a' => 'Yes. You can call Road Aid Europe at any hour, and we dispatch help to Pogradec and the lake shore day and night.',
+				),
+				array(
+					'q' => 'Do you cover the border crossings with North Macedonia?',
+					'a' => 'Yes. We cover the Albanian side of the roads to Qafë Thanë and Tushemisht.',
+				),
+				array(
+					'q' => 'Can you tow my car from Pogradec to Korçë or Tirana?',
+					'a' => 'Yes. We can tow to a local workshop or arrange transport to Korçë, Tirana or another city.',
+				),
+				array(
+					'q' => 'Do you help tourists in Pogradec?',
+					'a' => 'Yes. Our team speaks English and helps visitors, rental customers and drivers from abroad.',
+				),
+			),
+			'nearby'    => array( 'roadside-assistance-korce', 'roadside-assistance-elbasan' ),
+			'nearby_text' => array( 'Tushemisht', 'Drilon', 'Lin', 'Qafë Thanë' ),
+		),
+
+		'roadside-assistance-berat' => array(
+			'city'      => 'Berat',
+			'short'     => 'Berat',
+			'region'    => 'Berat County, central Albania',
+			'h1'        => 'Roadside Assistance in Berat',
+			'lead'      => '24/7 towing and breakdown help in Berat, on the castle road and on the routes to Fier, Kuçovë and the Osumi Canyon.',
+			'seo_title' => 'Roadside Assistance Berat 24/7 | Tow Truck Berat | Road Aid Europe',
+			'meta'      => 'Breakdown in Berat? Road Aid Europe sends 24/7 towing, jump-starts, tire changes, fuel and lockout help in Berat, on the castle road and to the Osumi Canyon.',
+			'geo'       => array( 40.7058, 19.9522 ),
+			'intro'     => array(
+				'Berat, the UNESCO "city of a thousand windows", is one of the most visited towns in Albania. Its old quarters of Mangalem and Gorica sit on steep slopes, and the cobbled road up to the castle is a real test for clutches and brakes. Many visitors continue to the Osumi Canyon or Mount Tomorr on narrower roads.',
+				'Road Aid Europe dispatches roadside help to Berat 24 hours a day. Call us with your location, whether you are below the castle, in a hotel car park or on the way to Çorovodë, and we send the nearest partner technician or tow truck.',
+			),
+			'local_title' => 'Where we help around Berat',
+			'local'     => array(
+				'Berat town centre, Mangalem, Gorica and the riverside boulevard',
+				'The steep cobbled road up to Berat Castle',
+				'The road to Ura Vajgurore, Kuçovë and Lushnjë',
+				'The SH72 towards Fier and the coast',
+				'The road south-east to Çorovodë and the Osumi Canyon',
+			),
+			'scenarios_title' => 'Common breakdowns in Berat',
+			'scenarios' => array(
+				'Clutch and brake problems on the steep castle road',
+				'Cars that overheat in summer traffic and heat',
+				'Punctures on rough roads to the Osumi Canyon and Mount Tomorr',
+				'Small knocks and lockouts in narrow streets and tight parking',
+			),
+			'focus'     => array( 'towing', 'jumpstart', 'tire', 'lockout', 'fuel', 'accident', 'repair', 'replacement', 'english' ),
+			'faq'       => array(
+				array(
+					'q' => 'Do you provide 24/7 roadside assistance in Berat?',
+					'a' => 'Yes. Road Aid Europe takes calls 24/7 and dispatches help to Berat and the surrounding area at any time.',
+				),
+				array(
+					'q' => 'Can you help on the road up to Berat Castle?',
+					'a' => 'Yes. Tell us where on the castle road you are. If the car cannot be driven safely, we arrange suitable recovery to bring it down.',
+				),
+				array(
+					'q' => 'Do you cover the Osumi Canyon area?',
+					'a' => 'Yes. We dispatch help on the road to Çorovodë and the canyon. Arrival takes longer than in town because of the distance.',
+				),
+				array(
+					'q' => 'Can you tow my car from Berat to Tirana?',
+					'a' => 'Yes. We can tow to a local workshop in Berat or arrange transport to Tirana, Fier or another city.',
+				),
+			),
+			'nearby'    => array( 'roadside-assistance-fier', 'roadside-assistance-elbasan', 'roadside-assistance-vlora' ),
+			'nearby_text' => array( 'Kuçovë', 'Ura Vajgurore', 'Çorovodë', 'Lushnjë' ),
+		),
+
+		'roadside-assistance-fier' => array(
+			'city'      => 'Fier',
+			'short'     => 'Fier',
+			'region'    => 'Fier County, south-west Albania',
+			'h1'        => 'Roadside Assistance in Fier',
+			'lead'      => '24/7 towing and breakdown help in Fier and on the main roads to Vlora, Tirana, Berat and the south.',
+			'seo_title' => 'Roadside Assistance Fier 24/7 | Tow Truck Fier | Road Aid Europe',
+			'meta'      => 'Need a tow truck in Fier? Road Aid Europe helps 24/7 with towing, jump-starts, tire changes, fuel and lockouts in Fier, Lushnjë, Patos and on the Fier–Vlora road.',
+			'geo'       => array( 40.7239, 19.5561 ),
+			'intro'     => array(
+				'Fier is the main road junction of south-west Albania. Traffic from Tirana and Durrës splits here towards Vlora and the Riviera, Berat, and the south via Tepelenë and Gjirokastër. It is also close to the ancient city of Apollonia and to the beaches at Seman and Divjakë.',
+				'Road Aid Europe dispatches roadside help to Fier 24 hours a day. If you break down in town, on the bypass or on one of the main roads out of Fier, call us with your location and direction of travel and we send the nearest partner tow truck or technician.',
+			),
+			'local_title' => 'Where we help around Fier',
+			'local'     => array(
+				'Fier city centre and the bypass',
+				'The road north to Lushnjë, Rrogozhinë, Durrës and Tirana',
+				'The Fier–Vlora road',
+				'The roads to Patos, Roskovec, Ballsh and Berat',
+				'Apollonia, Seman beach and the Divjakë–Karavasta area',
+			),
+			'scenarios_title' => 'Common breakdowns around Fier',
+			'scenarios' => array(
+				'Breakdowns and collisions at busy junctions and roundabouts',
+				'Overheating in summer traffic on the way to the coast',
+				'Punctures on rural roads and beach access tracks',
+				'Long-distance trips where the car needs towing to a workshop',
+			),
+			'focus'     => array( 'towing', 'accident', 'jumpstart', 'tire', 'fuel', 'lockout', 'repair', 'replacement', 'english' ),
+			'faq'       => array(
+				array(
+					'q' => 'Do you provide 24/7 roadside assistance in Fier?',
+					'a' => 'Yes. We take calls 24 hours a day and dispatch help to Fier and the surrounding roads at any time.',
+				),
+				array(
+					'q' => 'Do you cover the road between Fier and Vlora?',
+					'a' => 'Yes. The Fier–Vlora road is part of our regular coverage, in both directions.',
+				),
+				array(
+					'q' => 'Can you tow my car from Fier to Tirana?',
+					'a' => 'Yes. We can tow to a local workshop in Fier or arrange transport to Tirana, Durrës or another city.',
+				),
+				array(
+					'q' => 'Do you help foreign drivers in Fier?',
+					'a' => 'Yes. Our team speaks English and regularly helps tourists and rental customers passing through Fier.',
+				),
+			),
+			'nearby'    => array( 'roadside-assistance-vlora', 'roadside-assistance-berat', 'roadside-assistance-durres' ),
+			'nearby_text' => array( 'Lushnjë', 'Patos', 'Ballsh', 'Divjakë' ),
+		),
+
+		'roadside-assistance-gjirokaster' => array(
+			'city'      => 'Gjirokaster',
+			'short'     => 'Gjirokastër',
+			'region'    => 'Gjirokastër County, southern Albania',
+			'h1'        => 'Roadside Assistance in Gjirokastër',
+			'lead'      => '24/7 towing and breakdown help in Gjirokastër, in the Drino valley and on the road to the Kakavijë border with Greece.',
+			'seo_title' => 'Roadside Assistance Gjirokaster 24/7 | Tow Truck Gjirokastër | Road Aid Europe',
+			'meta'      => 'Car broken down in Gjirokastër? Road Aid Europe sends 24/7 towing, jump-starts, tire changes, fuel and lockout help in Gjirokastër, Kakavijë and the Drino valley.',
+			'geo'       => array( 40.0758, 20.1389 ),
+			'intro'     => array(
+				'Gjirokastër is a UNESCO-listed stone city on the slopes above the Drino valley. Its steep, cobbled lanes lead up to the castle and the old bazaar, and the main road below is the route to the Kakavijë crossing, the busiest border between Albania and Greece. Many drivers also pass through on the way to Saranda and the Blue Eye.',
+				'Road Aid Europe dispatches roadside help to Gjirokastër 24 hours a day. Call us with your location, whether you are in the old town, on the SH4 or in the border queue, and we send the nearest partner tow truck or technician.',
+			),
+			'local_title' => 'Where we help around Gjirokastër',
+			'local'     => array(
+				'The old town, the bazaar and the road up to Gjirokastër Castle',
+				'The new town and the SH4 through the Drino valley',
+				'The Kakavijë border crossing with Greece',
+				'The road north to Tepelenë and the Vjosa valley',
+				'The Muzinë pass road towards the Blue Eye and Saranda, and the road to Libohovë',
+			),
+			'scenarios_title' => 'Common breakdowns in Gjirokastër',
+			'scenarios' => array(
+				'Clutch and brake problems on steep cobbled streets',
+				'Cars slipping on wet stone or struggling on tight bends in the old town',
+				'Cars that overheat or will not restart in border queues at Kakavijë',
+				'Punctures and breakdowns on the long road through the valley',
+			),
+			'focus'     => array( 'towing', 'jumpstart', 'tire', 'fuel', 'lockout', 'accident', 'repair', 'replacement', 'english' ),
+			'faq'       => array(
+				array(
+					'q' => 'Do you provide 24/7 roadside assistance in Gjirokastër?',
+					'a' => 'Yes. Road Aid Europe takes calls 24/7 and dispatches help to Gjirokastër and the Drino valley at any time.',
+				),
+				array(
+					'q' => 'Can you help near the Kakavijë border?',
+					'a' => 'Yes. We cover the Albanian side of the road to Kakavijë. Tell us which side of the checkpoint you are on so we can send help to the right place.',
+				),
+				array(
+					'q' => 'Can you help in the narrow streets of the old town?',
+					'a' => 'Yes. Tell us the exact street or nearest landmark. If a large truck cannot reach you, we send a smaller vehicle or move the car to a place where it can be recovered.',
+				),
+				array(
+					'q' => 'Can you tow my car from Gjirokastër to Saranda or Tirana?',
+					'a' => 'Yes. We can tow to a local workshop or arrange transport to Saranda, Tirana or another city.',
+				),
+			),
+			'nearby'    => array( 'roadside-assistance-saranda', 'roadside-assistance-permet', 'roadside-assistance-himara' ),
+			'nearby_text' => array( 'Tepelenë', 'Kakavijë', 'Libohovë', 'Delvinë' ),
+		),
+
+		'roadside-assistance-permet' => array(
+			'city'      => 'Permet',
+			'short'     => 'Përmet',
+			'region'    => 'Vjosa valley, Gjirokastër County',
+			'h1'        => 'Roadside Assistance in Përmet',
+			'lead'      => 'Towing and breakdown help in Përmet, the Vjosa valley and on the mountain road between Tepelenë, Leskovik and Korçë.',
+			'seo_title' => 'Roadside Assistance Permet 24/7 | Tow Truck Vjosa Valley | Road Aid Europe',
+			'meta'      => 'Breakdown in Përmet or the Vjosa valley? Road Aid Europe helps 24/7 with towing, punctures, flat batteries and fuel on the road to Bënjë, Leskovik and Korçë.',
+			'geo'       => array( 40.2336, 20.3517 ),
+			'intro'     => array(
+				'Përmet is a small town on the Vjosa river, known for its thermal baths at Bënjë, rafting and the mountain scenery of the Nemërçka range. The road here follows the river through the Këlcyrë gorge and continues as a winding mountain road to Leskovik, Ersekë and Korçë, with long stretches between towns.',
+				'Road Aid Europe dispatches roadside help to Përmet and the Vjosa valley. Because of the distances, arrival takes longer than in a city, so call us early and share your location. If the car cannot be repaired on the spot, we arrange towing to a workshop in a larger town.',
+			),
+			'local_title' => 'Where we help around Përmet',
+			'local'     => array(
+				'Përmet town centre and the riverside',
+				'The road from Tepelenë through the Këlcyrë gorge',
+				'The road to the Bënjë thermal baths and the Lengarica canyon',
+				'The mountain road south-east to Leskovik and the Çarshovë border with Greece',
+				'The SH75 onwards to Ersekë and Korçë',
+			),
+			'scenarios_title' => 'Common problems around Përmet',
+			'scenarios' => array(
+				'Punctures on gravel roads to Bënjë and river access points',
+				'Overheating and brake wear on the mountain road to Leskovik',
+				'Breakdowns far from the nearest workshop that need towing',
+				'Running low on fuel on long stretches without stations',
+			),
+			'focus'     => array( 'towing', 'tire', 'fuel', 'jumpstart', 'accident', 'repair', 'replacement', 'lockout', 'english' ),
+			'faq'       => array(
+				array(
+					'q' => 'Do you provide roadside assistance in Përmet?',
+					'a' => 'Yes. We take calls 24/7 and dispatch help to Përmet and the Vjosa valley. Arrival takes longer than in a city, and we give you an estimate when you call.',
+				),
+				array(
+					'q' => 'Can you help on the road to the Bënjë thermal baths?',
+					'a' => 'Yes. Share your exact location, as the last part of the road is narrow and partly unpaved.',
+				),
+				array(
+					'q' => 'Do you cover the mountain road between Përmet and Korçë?',
+					'a' => 'Yes. We cover the SH75 through Leskovik and Ersekë to Korçë.',
+				),
+				array(
+					'q' => 'Where will my car be repaired if it breaks down near Përmet?',
+					'a' => 'Small repairs can be done locally. For bigger repairs we tow the car to a workshop in Gjirokastër, Korçë or another city of your choice.',
+				),
+			),
+			'nearby'    => array( 'roadside-assistance-gjirokaster', 'roadside-assistance-korce' ),
+			'nearby_text' => array( 'Këlcyrë', 'Bënjë', 'Leskovik', 'Tepelenë' ),
+		),
+
+		'roadside-assistance-himara' => array(
+			'city'      => 'Himara',
+			'short'     => 'Himarë',
+			'region'    => 'Albanian Riviera, Vlora County',
+			'h1'        => 'Roadside Assistance in Himarë',
+			'lead'      => '24/7 towing and breakdown help in Himarë, Dhërmi, Jale and along the Riviera coastal road over the Llogara Pass.',
+			'seo_title' => 'Roadside Assistance Himara 24/7 | Riviera Tow Truck | Road Aid Europe',
+			'meta'      => 'Car broken down in Himarë or Dhërmi? Road Aid Europe sends 24/7 towing, jump-starts, tire changes, fuel and lockout help along the Riviera and the Llogara Pass.',
+			'geo'       => array( 40.1017, 19.7447 ),
+			'intro'     => array(
+				'Himarë is the heart of the Albanian Riviera. The coastal road from Vlora climbs over the Llogara Pass and drops in hairpins to Dhërmi, then runs past Jale, Himarë, Porto Palermo, Borsh and Qeparo towards Saranda. In summer it is busy with rental cars and campervans, and many beaches are reached by steep, narrow access roads.',
+				'Road Aid Europe dispatches roadside help along the Riviera 24 hours a day. Call us with your location, whether you are on the Llogara descent, at a beach car park or in Himarë town, and we send the nearest partner technician or tow truck.',
+			),
+			'local_title' => 'Where we help around Himarë',
+			'local'     => array(
+				'Himarë town, Spile beach, Livadh and the old village above the bay',
+				'The SH8 over the Llogara Pass and the descent to Dhërmi',
+				'Dhërmi, Drymades, Jale and the beach access roads, including Gjipe',
+				'Porto Palermo, Borsh, Qeparo and Lukovë on the road south',
+				'The coastal road onwards to Saranda',
+			),
+			'scenarios_title' => 'Common breakdowns on the Riviera',
+			'scenarios' => array(
+				'Overheated brakes on the Llogara descent and steep beach roads',
+				'Cars that overheat on the climb in summer heat',
+				'Punctures and stuck cars on gravel beach access tracks',
+				'Flat batteries and lockouts at beach car parks',
+			),
+			'focus'     => array( 'towing', 'tire', 'jumpstart', 'lockout', 'fuel', 'accident', 'repair', 'replacement', 'english' ),
+			'faq'       => array(
+				array(
+					'q' => 'Do you provide 24/7 roadside assistance in Himarë?',
+					'a' => 'Yes. Road Aid Europe takes calls 24/7 and dispatches help to Himarë and the whole Riviera, including summer nights and weekends.',
+				),
+				array(
+					'q' => 'Can you help on the Llogara Pass?',
+					'a' => 'Yes. We cover the SH8 over Llogara in both directions. If your brakes feel soft or smell hot, stop in a safe place, let them cool and call us.',
+				),
+				array(
+					'q' => 'Can a tow truck reach the beaches near Himarë?',
+					'a' => 'Most beach car parks can be reached. Some very steep or narrow tracks cannot take a large truck, and in that case we find the safest way to move the car.',
+				),
+				array(
+					'q' => 'Where will my car be repaired if it breaks down near Himarë?',
+					'a' => 'Small problems can often be fixed on the spot. For bigger repairs we tow the car to a trusted workshop in Vlora or Saranda.',
+				),
+			),
+			'nearby'    => array( 'roadside-assistance-vlora', 'roadside-assistance-saranda', 'roadside-assistance-ksamil' ),
+			'nearby_text' => array( 'Dhërmi', 'Jale', 'Borsh', 'Qeparo', 'Porto Palermo' ),
 		),
 	);
 }
@@ -691,6 +1303,7 @@ function road_aid_city_landing_styles() {
 .city-landing .city-final{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .city-landing .city-final h2{margin:0}
 .city-landing .area-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:22px}
+.city-landing .area-group-title{font-size:18px;margin:6px 0 12px}
 .city-landing .area-card{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit}
 .city-landing .area-card b{font-size:16px}
 .city-landing .area-card span{font-size:13px;line-height:1.55;color:var(--muted,rgba(255,255,255,.75))}

@@ -215,7 +215,7 @@ get_header();
 							<p class="coverage-map-lead"><?php esc_html_e( 'Tow truck and roadside help everywhere below — tap the map to explore counties.', 'road-aid-europe' ); ?></p>
 							<ul class="check-list coverage-city-list">
 								<?php
-								$cities       = array( 'Shkoder', 'Tirana', 'Durres', 'Fier', 'Elbasan', 'Kukes', 'Berat', 'Vlora', 'Saranda', 'Ksamil', 'Gjirokaster', 'Korce', 'Lezhe' );
+								$cities       = array( 'Shkoder', 'Tirana', 'Durres', 'Fier', 'Elbasan', 'Kukes', 'Berat', 'Vlora', 'Saranda', 'Ksamil', 'Gjirokaster', 'Korce', 'Lezhe', 'Himara', 'Pogradec', 'Permet', 'Theth' );
 								$city_landing = function_exists( 'road_aid_city_landing_slugs_by_name' ) ? road_aid_city_landing_slugs_by_name() : array();
 								foreach ( $cities as $city ) :
 									$label = sprintf( esc_html__( 'Roadside Assistance & Tow Truck %s', 'road-aid-europe' ), esc_html( $city ) );

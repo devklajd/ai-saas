@@ -11,14 +11,25 @@ get_header();
 $phone     = road_aid_city_phone_display();
 $phone_tel = 'tel:' . preg_replace( '/[^\d+]/', '', road_aid_get_emergency_phone() );
 $landings  = road_aid_city_landings();
-$linked    = array();
-foreach ( $landings as $data ) {
-	$linked[] = $data['city'];
-}
-$other_cities = array_diff(
-	array( 'Shkoder', 'Berat', 'Gjirokaster', 'Himara', 'Korce', 'Elbasan', 'Fier', 'Lezhe', 'Pogradec', 'Theth', 'Permet', 'Kukes' ),
-	$linked
+$groups    = array(
+	'Tirana and central Albania'   => array( 'tirana', 'tirana-airport', 'durres', 'elbasan', 'fier', 'berat' ),
+	'Albanian Riviera'             => array( 'vlora', 'himara', 'saranda', 'ksamil' ),
+	'Northern Albania and the Alps' => array( 'shkoder', 'lezhe', 'theth', 'kukes' ),
+	'Southern and eastern Albania' => array( 'gjirokaster', 'permet', 'korce', 'pogradec' ),
 );
+$grouped = array();
+foreach ( $groups as $label => $keys ) {
+	foreach ( $keys as $key ) {
+		$slug = 'roadside-assistance-' . $key;
+		if ( isset( $landings[ $slug ] ) ) {
+			$grouped[ $label ][ $slug ] = $landings[ $slug ];
+			unset( $landings[ $slug ] );
+		}
+	}
+}
+if ( $landings ) {
+	$grouped['More areas'] = $landings;
+}
 $coverage_page = get_page_by_path( 'coverage' );
 $coverage_url  = $coverage_page ? get_permalink( $coverage_page ) : home_url( '/coverage/' );
 ?>
@@ -52,24 +63,25 @@ $coverage_url  = $coverage_page ? get_permalink( $coverage_page ) : home_url( '/
 							<p>Local roads, common breakdowns and answers for each area we serve.</p>
 						</div>
 					</div>
-					<div class="area-grid">
-						<?php foreach ( $landings as $slug => $data ) : ?>
-							<a class="card pad area-card" href="<?php echo esc_url( road_aid_city_landing_url( $slug ) ); ?>">
-								<b><?php echo esc_html( $data['h1'] ); ?></b>
-								<span><?php echo esc_html( $data['lead'] ); ?></span>
-								<em>View <?php echo esc_html( $data['short'] ); ?> page →</em>
-							</a>
-						<?php endforeach; ?>
-					</div>
+					<?php foreach ( $grouped as $group_label => $group_cities ) : ?>
+						<h3 class="area-group-title"><?php echo esc_html( $group_label ); ?></h3>
+						<div class="area-grid">
+							<?php foreach ( $group_cities as $slug => $data ) : ?>
+								<a class="card pad area-card" href="<?php echo esc_url( road_aid_city_landing_url( $slug ) ); ?>">
+									<b><?php echo esc_html( $data['h1'] ); ?></b>
+									<span><?php echo esc_html( $data['lead'] ); ?></span>
+									<em>View <?php echo esc_html( $data['short'] ); ?> page →</em>
+								</a>
+							<?php endforeach; ?>
+						</div>
+					<?php endforeach; ?>
 				</section>
 
-				<?php if ( $other_cities ) : ?>
-					<section class="card pad city-block" aria-labelledby="areas-more-title">
-						<h2 id="areas-more-title">Also covered across Albania</h2>
-						<p>Our 24/7 dispatch also covers <?php echo esc_html( implode( ', ', $other_cities ) ); ?>, and the national roads between them. Dedicated local pages for these areas are on the way.</p>
-						<p><a href="<?php echo esc_url( $coverage_url ); ?>">See the full coverage map</a></p>
-					</section>
-				<?php endif; ?>
+				<section class="card pad city-block" aria-labelledby="areas-more-title">
+					<h2 id="areas-more-title">Don't see your location?</h2>
+					<p>Our 24/7 dispatch covers all of Albania, including smaller towns, national roads, mountain passes and the Albanian side of the border crossings with Greece, North Macedonia, Kosovo and Montenegro. Call us from wherever you are and we send the nearest available partner.</p>
+					<p><a href="<?php echo esc_url( $coverage_url ); ?>">See the full coverage map</a></p>
+				</section>
 
 				<?php if ( get_the_content() ) : ?>
 					<section class="card pad city-block">

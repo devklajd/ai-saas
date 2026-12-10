@@ -58,7 +58,7 @@
 				<div class="footer-column">
 					<h4 class="footer-title"><?php esc_html_e( 'Service Areas', 'road-aid-europe' ); ?></h4>
 					<div class="footer-links">
-						<?php foreach ( road_aid_city_landings() as $road_aid_city_slug => $road_aid_city ) : ?>
+						<?php foreach ( array_slice( road_aid_city_landings(), 0, 6, true ) as $road_aid_city_slug => $road_aid_city ) : ?>
 							<a href="<?php echo esc_url( road_aid_city_landing_url( $road_aid_city_slug ) ); ?>"><?php echo esc_html( $road_aid_city['short'] ); ?></a>
 						<?php endforeach; ?>
 						<a href="<?php echo esc_url( road_aid_city_landing_url( road_aid_service_areas_slug() ) ); ?>"><?php esc_html_e( 'All service areas', 'road-aid-europe' ); ?></a>
