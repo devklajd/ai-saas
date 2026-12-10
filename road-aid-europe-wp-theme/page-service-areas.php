@@ -10,26 +10,38 @@ get_header();
 
 $phone     = road_aid_city_phone_display();
 $phone_tel = 'tel:' . preg_replace( '/[^\d+]/', '', road_aid_get_emergency_phone() );
+$hub       = road_aid_current_service_areas_page();
+$hub       = $hub ? $hub : road_aid_get_service_areas_page( road_aid_service_areas_slug() );
+$lang      = $hub['lang'];
+$ui        = road_aid_city_ui( $lang );
 $landings  = road_aid_city_landings();
 $groups    = array(
-	'Tirana and central Albania'   => array( 'tirana', 'tirana-airport', 'durres', 'elbasan', 'fier', 'berat' ),
-	'Albanian Riviera'             => array( 'vlora', 'himara', 'saranda', 'ksamil' ),
-	'Northern Albania and the Alps' => array( 'shkoder', 'lezhe', 'theth', 'kukes' ),
-	'Southern and eastern Albania' => array( 'gjirokaster', 'permet', 'korce', 'pogradec' ),
+	array( 'tirana', 'tirana-airport', 'durres', 'elbasan', 'fier', 'berat' ),
+	array( 'vlora', 'himara', 'saranda', 'ksamil' ),
+	array( 'shkoder', 'lezhe', 'theth', 'kukes' ),
+	array( 'gjirokaster', 'permet', 'korce', 'pogradec' ),
 );
 $grouped = array();
-foreach ( $groups as $label => $keys ) {
+foreach ( $groups as $index => $keys ) {
+	$label = $hub['groups'][ $index ];
 	foreach ( $keys as $key ) {
 		$slug = 'roadside-assistance-' . $key;
-		if ( isset( $landings[ $slug ] ) ) {
-			$grouped[ $label ][ $slug ] = $landings[ $slug ];
-			unset( $landings[ $slug ] );
+		if ( ! isset( $landings[ $slug ] ) ) {
+			continue;
 		}
+		$version = road_aid_city_translation_group( $slug );
+		$data    = isset( $version[ $lang ] ) && 'en' !== $lang ? road_aid_get_city_translation( $version[ $lang ] ) : $landings[ $slug ];
+		$link    = road_aid_city_link_for_lang( $slug, $lang );
+		$grouped[ $label ][] = array(
+			'url'   => $link['url'],
+			'title' => $link['label'],
+			'lead'  => $data['lead'],
+			'short' => $data['short'],
+		);
+		unset( $landings[ $slug ] );
 	}
 }
-if ( $landings ) {
-	$grouped['More areas'] = $landings;
-}
+$versions = road_aid_service_areas_group();
 $coverage_page = get_page_by_path( 'coverage' );
 $coverage_url  = $coverage_page ? get_permalink( $coverage_page ) : home_url( '/coverage/' );
 ?>
@@ -45,32 +57,42 @@ $coverage_url  = $coverage_page ? get_permalink( $coverage_page ) : home_url( '/
 
 				<header class="city-hero">
 					<div class="card pad">
-						<p class="city-eyebrow">Albania</p>
-						<h1 class="h1"><?php the_title(); ?></h1>
-						<p class="lead">24/7 roadside assistance and towing in Albania's main cities, tourist areas and travel routes. Choose your location for local information, or call us from anywhere.</p>
+						<p class="city-eyebrow"><?php echo esc_html( $hub['eyebrow'] ); ?></p>
+						<h1 class="h1"><?php echo esc_html( $hub['title'] ); ?></h1>
+						<p class="lead"><?php echo esc_html( $hub['lead'] ); ?></p>
+						<?php $language_names = road_aid_city_language_names(); ?>
+						<p class="city-langs"><span><?php echo esc_html( $ui['languages_label'] ); ?></span>
+							<?php foreach ( $versions as $version_lang => $version_slug ) : ?>
+								<?php if ( $version_lang === $lang ) : ?>
+									<b lang="<?php echo esc_attr( $version_lang ); ?>"><?php echo esc_html( $language_names[ $version_lang ] ); ?></b>
+								<?php else : ?>
+									<a href="<?php echo esc_url( road_aid_city_landing_url( $version_slug ) ); ?>" hreflang="<?php echo esc_attr( $version_lang ); ?>" lang="<?php echo esc_attr( $version_lang ); ?>"><?php echo esc_html( $language_names[ $version_lang ] ); ?></a>
+								<?php endif; ?>
+							<?php endforeach; ?>
+						</p>
 					</div>
-					<aside class="card pad city-cta-card" aria-label="Call for roadside help">
-						<span class="note">24/7 roadside help anywhere in Albania</span>
+					<aside class="card pad city-cta-card" aria-label="<?php echo esc_attr( $ui['call_aria'] ); ?>">
+						<span class="note"><?php echo esc_html( $hub['cta_note'] ); ?></span>
 						<a class="city-cta-phone" href="<?php echo esc_attr( $phone_tel ); ?>"><?php echo esc_html( $phone ); ?></a>
-						<a class="btn primary" href="<?php echo esc_attr( $phone_tel ); ?>"><span>Call Now</span></a>
+						<a class="btn primary" href="<?php echo esc_attr( $phone_tel ); ?>"><span><?php echo esc_html( $ui['call_now'] ); ?></span></a>
 					</aside>
 				</header>
 
 				<section class="city-block" aria-labelledby="areas-title">
 					<div class="section-title">
 						<div>
-							<h2 id="areas-title">Roadside assistance by location</h2>
-							<p>Local roads, common breakdowns and answers for each area we serve.</p>
+							<h2 id="areas-title"><?php echo esc_html( $hub['areas_title'] ); ?></h2>
+							<p><?php echo esc_html( $hub['areas_sub'] ); ?></p>
 						</div>
 					</div>
 					<?php foreach ( $grouped as $group_label => $group_cities ) : ?>
 						<h3 class="area-group-title"><?php echo esc_html( $group_label ); ?></h3>
 						<div class="area-grid">
-							<?php foreach ( $group_cities as $slug => $data ) : ?>
-								<a class="card pad area-card" href="<?php echo esc_url( road_aid_city_landing_url( $slug ) ); ?>">
-									<b><?php echo esc_html( $data['h1'] ); ?></b>
-									<span><?php echo esc_html( $data['lead'] ); ?></span>
-									<em>View <?php echo esc_html( $data['short'] ); ?> page →</em>
+							<?php foreach ( $group_cities as $card ) : ?>
+								<a class="card pad area-card" href="<?php echo esc_url( $card['url'] ); ?>">
+									<b><?php echo esc_html( $card['title'] ); ?></b>
+									<span><?php echo esc_html( $card['lead'] ); ?></span>
+									<em><?php echo esc_html( sprintf( $hub['view'], $card['short'] ) ); ?></em>
 								</a>
 							<?php endforeach; ?>
 						</div>
@@ -78,9 +100,9 @@ $coverage_url  = $coverage_page ? get_permalink( $coverage_page ) : home_url( '/
 				</section>
 
 				<section class="card pad city-block" aria-labelledby="areas-more-title">
-					<h2 id="areas-more-title">Don't see your location?</h2>
-					<p>Our 24/7 dispatch covers all of Albania, including smaller towns, national roads, mountain passes and the Albanian side of the border crossings with Greece, North Macedonia, Kosovo and Montenegro. Call us from wherever you are and we send the nearest available partner.</p>
-					<p><a href="<?php echo esc_url( $coverage_url ); ?>">See the full coverage map</a></p>
+					<h2 id="areas-more-title"><?php echo esc_html( $hub['more_title'] ); ?></h2>
+					<p><?php echo esc_html( $hub['more_text'] ); ?></p>
+					<p><a href="<?php echo esc_url( $coverage_url ); ?>"><?php echo esc_html( $hub['coverage'] ); ?></a></p>
 				</section>
 
 				<?php if ( get_the_content() ) : ?>
@@ -89,9 +111,9 @@ $coverage_url  = $coverage_page ? get_permalink( $coverage_page ) : home_url( '/
 					</section>
 				<?php endif; ?>
 
-				<section class="card pad city-final" aria-label="Call Road Aid Europe">
-					<h2>Broken down somewhere in Albania? Call us now.</h2>
-					<a class="btn primary btn-lg" href="<?php echo esc_attr( $phone_tel ); ?>"><span>Call <?php echo esc_html( $phone ); ?></span></a>
+				<section class="card pad city-final" aria-label="<?php echo esc_attr( $ui['call_aria'] ); ?>">
+					<h2><?php echo esc_html( $hub['final_title'] ); ?></h2>
+					<a class="btn primary btn-lg" href="<?php echo esc_attr( $phone_tel ); ?>"><span><?php echo esc_html( sprintf( $ui['call_label'], $phone ) ); ?></span></a>
 				</section>
 			</div>
 		</article>

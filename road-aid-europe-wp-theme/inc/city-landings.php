@@ -1074,7 +1074,7 @@ function road_aid_city_landing_template( $template ) {
 		$is_translation = function_exists( 'road_aid_city_landing_translations' ) && array_key_exists( $slug, road_aid_city_landing_translations() );
 		if ( $slug && ( array_key_exists( $slug, road_aid_city_landings() ) || $is_translation ) ) {
 			$file = 'page-city-landing.php';
-		} elseif ( road_aid_service_areas_slug() === $slug ) {
+		} elseif ( $slug && road_aid_get_service_areas_page( $slug ) ) {
 			$file = 'page-service-areas.php';
 		}
 		if ( $file ) {
@@ -1106,8 +1106,9 @@ function road_aid_city_landing_seo_title( $title ) {
 	if ( $city ) {
 		return $city['seo_title'];
 	}
-	if ( road_aid_service_areas_slug() === get_post_field( 'post_name', get_queried_object_id() ) ) {
-		return 'Service Areas | 24/7 Roadside Assistance Across Albania | Road Aid Europe';
+	$hub = road_aid_current_service_areas_page();
+	if ( $hub ) {
+		return $hub['seo_title'];
 	}
 	return $title;
 }
@@ -1128,8 +1129,9 @@ function road_aid_city_landing_metadesc( $desc ) {
 	if ( $city ) {
 		return $city['meta'];
 	}
-	if ( road_aid_service_areas_slug() === get_post_field( 'post_name', get_queried_object_id() ) ) {
-		return road_aid_service_areas_meta();
+	$hub = road_aid_current_service_areas_page();
+	if ( $hub ) {
+		return $hub['meta'];
 	}
 	return $desc;
 }
@@ -1194,7 +1196,7 @@ function road_aid_city_landing_schema() {
 				'@type'       => 'Offer',
 				'itemOffered' => array(
 					'@type'       => 'Service',
-					'name'        => sprintf( $ui['service_in'], $catalog[ $key ]['name'], $city['short'] ),
+					'name'        => sprintf( $ui['service_in'], $catalog[ $key ]['name'], road_aid_city_in( $city ) ),
 					'description' => $catalog[ $key ]['desc'],
 				),
 			);
@@ -1204,9 +1206,9 @@ function road_aid_city_landing_schema() {
 			'@context'    => 'https://schema.org',
 			'@type'       => 'Service',
 			'@id'         => $url . '#service',
-			'name'        => sprintf( $ui['service_name'], $city['short'] ),
+			'name'        => sprintf( $ui['service_name'], road_aid_city_in( $city ) ),
 			'serviceType' => $ui['service_type'],
-			'inLanguage'  => 'sq' === $city['lang'] ? 'sq-AL' : $city['lang'],
+			'inLanguage'  => road_aid_city_languages()[ $city['lang'] ]['html'],
 			'description' => $city['meta'],
 			'url'         => $url,
 			'provider'    => array( '@id' => home_url( '/#organization' ) ),
@@ -1229,7 +1231,7 @@ function road_aid_city_landing_schema() {
 			),
 			'hasOfferCatalog' => array(
 				'@type'           => 'OfferCatalog',
-				'name'            => sprintf( $ui['offer_catalog'], $city['short'] ),
+				'name'            => sprintf( $ui['offer_catalog'], road_aid_city_in( $city ) ),
 				'itemListElement' => $offers,
 			),
 		);
@@ -1250,28 +1252,30 @@ function road_aid_city_landing_schema() {
 			'@context'   => 'https://schema.org',
 			'@type'      => 'FAQPage',
 			'@id'        => $url . '#faq',
-			'inLanguage' => 'sq' === $city['lang'] ? 'sq-AL' : $city['lang'],
+			'inLanguage' => road_aid_city_languages()[ $city['lang'] ]['html'],
 			'mainEntity' => $faq_items,
 		);
 		echo '<script type="application/ld+json">' . wp_json_encode( $faq, $flags ) . '</script>' . "\n";
 		return;
 	}
 
-	if ( road_aid_service_areas_slug() === get_post_field( 'post_name', get_queried_object_id() ) ) {
+	$hub = road_aid_current_service_areas_page();
+	if ( $hub ) {
 		$items = array();
 		$pos   = 1;
-		foreach ( road_aid_city_landings() as $slug => $data ) {
+		foreach ( array_keys( road_aid_city_landings() ) as $slug ) {
+			$link    = road_aid_city_link_for_lang( $slug, $hub['lang'] );
 			$items[] = array(
 				'@type'    => 'ListItem',
 				'position' => $pos++,
-				'name'     => $data['h1'],
-				'url'      => road_aid_city_landing_url( $slug ),
+				'name'     => $link['label'],
+				'url'      => $link['url'],
 			);
 		}
 		$list = array(
 			'@context'        => 'https://schema.org',
 			'@type'           => 'ItemList',
-			'name'            => 'Road Aid Europe service areas',
+			'name'            => 'Road Aid Europe: ' . $hub['title'],
 			'itemListElement' => $items,
 		);
 		echo '<script type="application/ld+json">' . wp_json_encode( $list, $flags ) . '</script>' . "\n";
@@ -1287,7 +1291,7 @@ function road_aid_city_landing_styles() {
 		return;
 	}
 	$slug = get_post_field( 'post_name', get_queried_object_id() );
-	if ( ! road_aid_is_city_landing() && road_aid_service_areas_slug() !== $slug ) {
+	if ( ! road_aid_is_city_landing() && ! road_aid_get_service_areas_page( (string) $slug ) ) {
 		return;
 	}
 	?>
@@ -1354,11 +1358,8 @@ function road_aid_city_link_for_lang( $slug, $lang ) {
 			'label' => $t['h1'],
 		);
 	}
-	$labels = array( 'es' => 'Asistencia en carretera en %s' );
 	if ( 'en' === $lang ) {
 		$label = $all[ $slug ]['h1'];
-	} elseif ( isset( $labels[ $lang ] ) ) {
-		$label = sprintf( $labels[ $lang ], $all[ $slug ]['short'] );
 	} else {
 		$ui    = road_aid_city_ui( $lang );
 		$label = sprintf( $ui['city_link'], $all[ $slug ]['short'] );
@@ -1409,7 +1410,7 @@ function road_aid_link_home_coverage_cities( $html ) {
 	);
 	$all_label = isset( $labels[ $lang ] ) ? $labels[ $lang ] : $labels['en'];
 	$replacement = '<ul class="mock-coverage-cities">' . $list . '</ul>'
-		. '<p class="mock-coverage-all"><a href="' . esc_url( road_aid_city_landing_url( road_aid_service_areas_slug() ) ) . '">' . esc_html( $all_label ) . ' →</a></p>'
+		. '<p class="mock-coverage-all"><a href="' . esc_url( road_aid_city_landing_url( road_aid_service_areas_slug_for_lang( $lang ) ) ) . '">' . esc_html( $all_label ) . ' →</a></p>'
 		. '<style>.mock-coverage-cities a{color:inherit;text-decoration:none}.mock-coverage-cities a:hover{color:var(--brand,#D32F2F);text-decoration:underline}.mock-coverage-all{margin:12px 0 0;font-size:14px;font-weight:600}.mock-coverage-all a{color:var(--brand,#D32F2F);text-decoration:none}.mock-coverage-all a:hover{text-decoration:underline}</style>';
 	return substr( $html, 0, $m[0][1] ) . $replacement . substr( $html, $m[0][1] + strlen( $m[0][0] ) );
 }
@@ -1495,7 +1496,7 @@ function road_aid_blog_city_links( $content ) {
 		$link   = road_aid_city_link_for_lang( $slug, $lang );
 		$links .= '<li><a href="' . esc_url( $link['url'] ) . '">' . esc_html( $link['label'] ) . '</a></li>';
 	}
-	$links .= '<li><a href="' . esc_url( road_aid_city_landing_url( road_aid_service_areas_slug() ) ) . '">' . esc_html( $all_labels[ $l ] ) . ' →</a></li>';
+	$links .= '<li><a href="' . esc_url( road_aid_city_landing_url( road_aid_service_areas_slug_for_lang( $lang ) ) ) . '">' . esc_html( $all_labels[ $l ] ) . ' →</a></li>';
 
 	return $content
 		. '<aside class="rae-blog-cities" aria-label="' . esc_attr( $headings[ $l ] ) . '">'

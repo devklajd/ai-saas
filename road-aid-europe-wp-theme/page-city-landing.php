@@ -13,6 +13,7 @@ $phone     = road_aid_city_phone_display();
 $phone_tel = 'tel:' . preg_replace( '/[^\d+]/', '', road_aid_get_emergency_phone() );
 $whatsapp  = 'https://wa.me/' . preg_replace( '/\D/', '', road_aid_get_whatsapp_phone() );
 $lang      = $city ? $city['lang'] : 'en';
+$city_in   = $city ? road_aid_city_in( $city ) : '';
 $ui        = road_aid_city_ui( $lang );
 $catalog   = road_aid_city_service_catalog( $lang );
 $versions  = ( $city && function_exists( 'road_aid_city_translation_group' ) ) ? road_aid_city_translation_group( $city['source'] ) : array();
@@ -63,7 +64,7 @@ $page_url  = static function ( $slug ) {
 						<?php endif; ?>
 					</div>
 					<aside class="card pad city-cta-card" aria-label="<?php echo esc_attr( $ui['call_aria'] ); ?>">
-						<span class="note"><?php echo esc_html( sprintf( $ui['cta_note'], $city['short'] ) ); ?></span>
+						<span class="note"><?php echo esc_html( sprintf( $ui['cta_note'], $city_in ) ); ?></span>
 						<a class="city-cta-phone" href="<?php echo esc_attr( $phone_tel ); ?>"><?php echo esc_html( $phone ); ?></a>
 						<a class="btn primary" href="<?php echo esc_attr( $phone_tel ); ?>"><span><?php echo esc_html( $ui['call_now'] ); ?></span></a>
 						<a class="btn" href="<?php echo esc_url( $whatsapp ); ?>" target="_blank" rel="noopener"><span><?php echo esc_html( $ui['whatsapp'] ); ?></span></a>
@@ -71,7 +72,7 @@ $page_url  = static function ( $slug ) {
 				</header>
 
 				<section class="card pad city-block" aria-labelledby="city-intro-title">
-					<h2 id="city-intro-title"><?php echo esc_html( sprintf( $ui['intro_title'], $city['short'] ) ); ?></h2>
+					<h2 id="city-intro-title"><?php echo esc_html( sprintf( $ui['intro_title'], $city_in ) ); ?></h2>
 					<?php foreach ( $city['intro'] as $paragraph ) : ?>
 						<p><?php echo esc_html( $paragraph ); ?></p>
 					<?php endforeach; ?>
@@ -80,7 +81,7 @@ $page_url  = static function ( $slug ) {
 				<section class="city-block" aria-labelledby="city-services-title">
 					<div class="section-title">
 						<div>
-							<h2 id="city-services-title"><?php echo esc_html( sprintf( $ui['services_title'], $city['short'] ) ); ?></h2>
+							<h2 id="city-services-title"><?php echo esc_html( sprintf( $ui['services_title'], $city_in ) ); ?></h2>
 							<p><?php echo esc_html( $ui['services_sub'] ); ?></p>
 						</div>
 					</div>
@@ -125,12 +126,12 @@ $page_url  = static function ( $slug ) {
 
 				<section class="card pad city-block" aria-labelledby="city-replacement-title">
 					<h2 id="city-replacement-title"><?php echo esc_html( $ui['replacement_title'] ); ?></h2>
-					<p><?php echo esc_html( sprintf( $ui['replacement_text'], $city['short'] ) ); ?></p>
+					<p><?php echo esc_html( sprintf( $ui['replacement_text'], $city_in ) ); ?></p>
 					<p><a href="<?php echo esc_url( home_url( '/#replacement-car' ) ); ?>"><?php echo esc_html( $ui['replacement_link'] ); ?></a></p>
 				</section>
 
 				<section class="card pad city-block city-faq" aria-labelledby="city-faq-title">
-					<h2 id="city-faq-title"><?php echo esc_html( sprintf( $ui['faq_title'], $city['short'] ) ); ?></h2>
+					<h2 id="city-faq-title"><?php echo esc_html( sprintf( $ui['faq_title'], $city_in ) ); ?></h2>
 					<?php foreach ( $city['faq'] as $item ) : ?>
 						<details>
 							<summary><?php echo esc_html( $item['q'] ); ?></summary>
@@ -165,7 +166,7 @@ $page_url  = static function ( $slug ) {
 							?>
 							<a href="<?php echo esc_url( $nearby_url ); ?>"><?php echo esc_html( $nearby_label ); ?></a>
 						<?php endforeach; ?>
-						<a href="<?php echo esc_url( $page_url( road_aid_service_areas_slug() ) ); ?>"><?php echo esc_html( $ui['all_areas'] ); ?></a>
+						<a href="<?php echo esc_url( $page_url( road_aid_service_areas_slug_for_lang( $lang ) ) ); ?>"><?php echo esc_html( $ui['all_areas'] ); ?></a>
 						<a href="<?php echo esc_url( $page_url( 'assistance' ) ); ?>"><?php echo esc_html( $ui['get_assistance'] ); ?></a>
 						<a href="<?php echo esc_url( $page_url( 'services' ) ); ?>"><?php echo esc_html( $ui['all_services'] ); ?></a>
 						<a href="<?php echo esc_url( $page_url( 'coverage' ) ); ?>"><?php echo esc_html( $ui['coverage'] ); ?></a>
@@ -173,7 +174,7 @@ $page_url  = static function ( $slug ) {
 				</section>
 
 				<section class="card pad city-final" aria-label="<?php echo esc_attr( $ui['call_aria'] ); ?>">
-					<h2><?php echo esc_html( sprintf( $ui['final_title'], $city['short'] ) ); ?></h2>
+					<h2><?php echo esc_html( sprintf( $ui['final_title'], $city_in ) ); ?></h2>
 					<a class="btn primary btn-lg" href="<?php echo esc_attr( $phone_tel ); ?>"><span><?php echo esc_html( sprintf( $ui['call_label'], $phone ) ); ?></span></a>
 				</section>
 			</div>

@@ -135,11 +135,10 @@ function road_aid_get_languages() {
 }
 
 function road_aid_get_current_lang() {
-	if ( function_exists( 'road_aid_city_landing_translations' ) && isset( $_SERVER['REQUEST_URI'] ) ) {
-		$path         = trim( (string) wp_parse_url( wp_unslash( $_SERVER['REQUEST_URI'] ), PHP_URL_PATH ), '/' );
-		$translations = road_aid_city_landing_translations();
-		if ( isset( $translations[ $path ] ) ) {
-			return $translations[ $path ]['lang'];
+	if ( function_exists( 'road_aid_city_lang_for_path' ) && isset( $_SERVER['REQUEST_URI'] ) ) {
+		$page_lang = road_aid_city_lang_for_path( trim( (string) wp_parse_url( wp_unslash( $_SERVER['REQUEST_URI'] ), PHP_URL_PATH ), '/' ) );
+		if ( $page_lang ) {
+			return $page_lang;
 		}
 	}
 	if ( isset( $_GET['lang'] ) && array_key_exists( sanitize_text_field( $_GET['lang'] ), road_aid_get_languages() ) ) {
@@ -220,13 +219,10 @@ function road_aid_lang_url( $lang_code ) {
 			return esc_url( $map[ $lang_code ] );
 		}
 	}
-	if ( function_exists( 'road_aid_get_city_landing' ) && is_page() ) {
-		$city = road_aid_get_city_landing();
-		if ( $city ) {
-			$group = road_aid_city_translation_group( $city['source'] );
-			if ( isset( $group[ $lang_code ] ) ) {
-				return esc_url( add_query_arg( 'lang', $lang_code, road_aid_city_landing_url( $group[ $lang_code ] ) ) );
-			}
+	if ( function_exists( 'road_aid_city_current_language_context' ) ) {
+		$ctx = road_aid_city_current_language_context();
+		if ( $ctx && isset( $ctx['group'][ $lang_code ] ) ) {
+			return esc_url( add_query_arg( 'lang', $lang_code, road_aid_city_landing_url( $ctx['group'][ $lang_code ] ) ) );
 		}
 	}
 	$url = remove_query_arg( 'lang' );

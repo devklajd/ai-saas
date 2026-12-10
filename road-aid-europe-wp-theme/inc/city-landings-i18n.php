@@ -22,16 +22,16 @@ function road_aid_city_ui( $lang = 'en' ) {
 	$ui = array(
 		'en' => array(
 			'call_aria'         => 'Call for roadside help',
-			'cta_note'          => '24/7 roadside help in %s',
+			'cta_note'          => '24/7 roadside help %s',
 			'call_now'          => 'Call Now',
 			'whatsapp'          => 'WhatsApp us your location',
-			'intro_title'       => '24/7 breakdown help in %s',
-			'services_title'    => 'Roadside services in %s',
+			'intro_title'       => '24/7 breakdown help %s',
+			'services_title'    => 'Roadside services %s',
 			'services_sub'      => 'Every call is handled by our 24/7 dispatch team, who send the nearest available partner to you.',
 			'replacement_title' => 'Need a car while yours is repaired?',
-			'replacement_text'  => 'If your car has to stay in a workshop in or near %s, we can arrange a replacement car so your trip or working day can continue. Availability depends on the season and the type of vehicle you need.',
+			'replacement_text'  => 'If your car has to stay in a workshop %s or nearby, we can arrange a replacement car so your trip or working day can continue. Availability depends on the season and the type of vehicle you need.',
 			'replacement_link'  => 'Learn about our replacement car service',
-			'faq_title'         => 'Roadside assistance in %s: FAQ',
+			'faq_title'         => 'Roadside assistance %s: FAQ',
 			'nearby_title'      => 'Nearby areas and more help',
 			'nearby_text'       => 'We also dispatch help to %s and the roads in between.',
 			'city_link'         => 'Roadside Assistance in %s',
@@ -39,26 +39,26 @@ function road_aid_city_ui( $lang = 'en' ) {
 			'get_assistance'    => 'Get Assistance',
 			'all_services'      => 'All Services',
 			'coverage'          => 'Coverage across Albania',
-			'final_title'       => 'Broken down in %s? Call us now.',
+			'final_title'       => 'Broken down %s? Call us now.',
 			'call_label'        => 'Call %s',
 			'languages_label'   => 'This page in:',
-			'service_name'      => '24/7 Roadside Assistance in %s',
-			'service_in'        => '%1$s in %2$s',
-			'offer_catalog'     => 'Roadside assistance services in %s',
+			'service_name'      => '24/7 Roadside Assistance %s',
+			'service_in'        => '%1$s %2$s',
+			'offer_catalog'     => 'Roadside assistance services %s',
 			'service_type'      => 'Roadside assistance and towing',
 		),
 		'sq' => array(
 			'call_aria'         => 'Telefononi për asistencë rrugore',
-			'cta_note'          => 'Asistencë rrugore 24/7 në %s',
+			'cta_note'          => 'Asistencë rrugore 24/7 %s',
 			'call_now'          => 'Telefononi tani',
 			'whatsapp'          => 'Na dërgoni vendndodhjen në WhatsApp',
-			'intro_title'       => 'Ndihmë për defekte 24/7 në %s',
-			'services_title'    => 'Shërbimet rrugore në %s',
+			'intro_title'       => 'Ndihmë për defekte 24/7 %s',
+			'services_title'    => 'Shërbimet rrugore %s',
 			'services_sub'      => 'Çdo telefonatë trajtohet nga ekipi ynë i dispeçerisë 24/7, i cili ju dërgon partnerin më të afërt të disponueshëm.',
 			'replacement_title' => 'Ju duhet një makinë ndërkohë që riparohet e juaja?',
-			'replacement_text'  => 'Nëse makina juaj duhet të qëndrojë në servis në %s ose afër, mund t\'ju sigurojmë një makinë zëvendësuese që udhëtimi ose dita juaj e punës të vazhdojë. Disponueshmëria varet nga sezoni dhe lloji i automjetit.',
+			'replacement_text'  => 'Nëse makina juaj duhet të qëndrojë në servis %s ose afër, mund t\'ju sigurojmë një makinë zëvendësuese që udhëtimi ose dita juaj e punës të vazhdojë. Disponueshmëria varet nga sezoni dhe lloji i automjetit.',
 			'replacement_link'  => 'Mësoni më shumë për makinën zëvendësuese',
-			'faq_title'         => 'Asistencë rrugore në %s: pyetje të shpeshta',
+			'faq_title'         => 'Asistencë rrugore %s: pyetje të shpeshta',
 			'nearby_title'      => 'Zonat përreth dhe më shumë ndihmë',
 			'nearby_text'       => 'Dërgojmë ndihmë edhe në %s dhe në rrugët mes tyre.',
 			'city_link'         => 'Asistencë rrugore në %s',
@@ -66,26 +66,26 @@ function road_aid_city_ui( $lang = 'en' ) {
 			'get_assistance'    => 'Kërkoni asistencë',
 			'all_services'      => 'Të gjitha shërbimet',
 			'coverage'          => 'Mbulimi në Shqipëri',
-			'final_title'       => 'Ju u prish makina në %s? Na telefononi tani.',
+			'final_title'       => 'Ju u prish makina %s? Na telefononi tani.',
 			'call_label'        => 'Telefononi %s',
 			'languages_label'   => 'Kjo faqe në:',
-			'service_name'      => 'Asistencë rrugore 24/7 në %s',
-			'service_in'        => '%1$s në %2$s',
-			'offer_catalog'     => 'Shërbimet e asistencës rrugore në %s',
+			'service_name'      => 'Asistencë rrugore 24/7 %s',
+			'service_in'        => '%1$s %2$s',
+			'offer_catalog'     => 'Shërbimet e asistencës rrugore %s',
 			'service_type'      => 'Asistencë rrugore dhe karrotrec',
 		),
 		'it' => array(
 			'call_aria'         => 'Chiama per soccorso stradale',
-			'cta_note'          => 'Soccorso stradale 24/7 a %s',
+			'cta_note'          => 'Soccorso stradale 24/7 %s',
 			'call_now'          => 'Chiama ora',
 			'whatsapp'          => 'Inviaci la posizione su WhatsApp',
-			'intro_title'       => 'Assistenza guasti 24/7 a %s',
-			'services_title'    => 'Servizi di soccorso stradale a %s',
+			'intro_title'       => 'Assistenza guasti 24/7 %s',
+			'services_title'    => 'Servizi di soccorso stradale %s',
 			'services_sub'      => 'Ogni chiamata è gestita dalla nostra centrale operativa 24/7, che invia il partner disponibile più vicino.',
 			'replacement_title' => 'Ti serve un\'auto mentre la tua è in riparazione?',
-			'replacement_text'  => 'Se la tua auto deve restare in officina a %s o nei dintorni, possiamo organizzare un\'auto sostitutiva per continuare il viaggio. La disponibilità dipende dalla stagione e dal tipo di veicolo.',
+			'replacement_text'  => 'Se la tua auto deve restare in officina %s o nei dintorni, possiamo organizzare un\'auto sostitutiva per continuare il viaggio. La disponibilità dipende dalla stagione e dal tipo di veicolo.',
 			'replacement_link'  => 'Scopri il servizio auto sostitutiva',
-			'faq_title'         => 'Soccorso stradale a %s: domande frequenti',
+			'faq_title'         => 'Soccorso stradale %s: domande frequenti',
 			'nearby_title'      => 'Zone vicine e altri aiuti',
 			'nearby_text'       => 'Interveniamo anche a %s e sulle strade tra queste località.',
 			'city_link'         => 'Soccorso stradale a %s',
@@ -93,26 +93,26 @@ function road_aid_city_ui( $lang = 'en' ) {
 			'get_assistance'    => 'Richiedi assistenza',
 			'all_services'      => 'Tutti i servizi',
 			'coverage'          => 'Copertura in Albania',
-			'final_title'       => 'In panne a %s? Chiamaci ora.',
+			'final_title'       => 'In panne %s? Chiamaci ora.',
 			'call_label'        => 'Chiama %s',
 			'languages_label'   => 'Questa pagina in:',
-			'service_name'      => 'Soccorso stradale 24/7 a %s',
-			'service_in'        => '%1$s a %2$s',
-			'offer_catalog'     => 'Servizi di soccorso stradale a %s',
+			'service_name'      => 'Soccorso stradale 24/7 %s',
+			'service_in'        => '%1$s %2$s',
+			'offer_catalog'     => 'Servizi di soccorso stradale %s',
 			'service_type'      => 'Soccorso stradale e carro attrezzi',
 		),
 		'de' => array(
 			'call_aria'         => 'Pannenhilfe anrufen',
-			'cta_note'          => 'Pannenhilfe rund um die Uhr in %s',
+			'cta_note'          => 'Pannenhilfe rund um die Uhr %s',
 			'call_now'          => 'Jetzt anrufen',
 			'whatsapp'          => 'Standort per WhatsApp senden',
-			'intro_title'       => 'Pannenhilfe rund um die Uhr in %s',
-			'services_title'    => 'Pannendienste in %s',
+			'intro_title'       => 'Pannenhilfe rund um die Uhr %s',
+			'services_title'    => 'Pannendienste %s',
 			'services_sub'      => 'Jeder Anruf wird von unserer 24/7-Einsatzzentrale bearbeitet, die den nächsten verfügbaren Partner zu Ihnen schickt.',
 			'replacement_title' => 'Brauchen Sie ein Auto, während Ihres repariert wird?',
-			'replacement_text'  => 'Wenn Ihr Auto in einer Werkstatt in oder bei %s bleiben muss, organisieren wir einen Ersatzwagen, damit Ihre Reise weitergehen kann. Die Verfügbarkeit hängt von Saison und Fahrzeugtyp ab.',
+			'replacement_text'  => 'Wenn Ihr Auto in einer Werkstatt %s oder in der Nähe bleiben muss, organisieren wir einen Ersatzwagen, damit Ihre Reise weitergehen kann. Die Verfügbarkeit hängt von Saison und Fahrzeugtyp ab.',
 			'replacement_link'  => 'Mehr zum Ersatzwagen-Service',
-			'faq_title'         => 'Pannenhilfe in %s: häufige Fragen',
+			'faq_title'         => 'Pannenhilfe %s: häufige Fragen',
 			'nearby_title'      => 'Umgebung und weitere Hilfe',
 			'nearby_text'       => 'Wir helfen auch in %s und auf den Straßen dazwischen.',
 			'city_link'         => 'Pannenhilfe in %s',
@@ -120,16 +120,71 @@ function road_aid_city_ui( $lang = 'en' ) {
 			'get_assistance'    => 'Hilfe anfordern',
 			'all_services'      => 'Alle Leistungen',
 			'coverage'          => 'Abdeckung in Albanien',
-			'final_title'       => 'Panne in %s? Rufen Sie uns jetzt an.',
+			'final_title'       => 'Panne %s? Rufen Sie uns jetzt an.',
 			'call_label'        => '%s anrufen',
 			'languages_label'   => 'Diese Seite auf:',
-			'service_name'      => 'Pannenhilfe rund um die Uhr in %s',
-			'service_in'        => '%1$s in %2$s',
-			'offer_catalog'     => 'Pannendienste in %s',
+			'service_name'      => 'Pannenhilfe rund um die Uhr %s',
+			'service_in'        => '%1$s %2$s',
+			'offer_catalog'     => 'Pannendienste %s',
 			'service_type'      => 'Pannenhilfe und Abschleppdienst',
+		),
+		'es' => array(
+			'call_aria'         => 'Llamar para asistencia en carretera',
+			'cta_note'          => 'Asistencia en carretera 24/7 %s',
+			'call_now'          => 'Llamar ahora',
+			'whatsapp'          => 'Envíanos tu ubicación por WhatsApp',
+			'intro_title'       => 'Ayuda en averías 24/7 %s',
+			'services_title'    => 'Servicios de asistencia en carretera %s',
+			'services_sub'      => 'Cada llamada la gestiona nuestra central 24/7, que envía al colaborador disponible más cercano.',
+			'replacement_title' => '¿Necesitas un coche mientras reparan el tuyo?',
+			'replacement_text'  => 'Si tu coche tiene que quedarse en un taller %s o cerca, podemos organizar un coche de sustitución para que tu viaje continúe. La disponibilidad depende de la temporada y del tipo de vehículo.',
+			'replacement_link'  => 'Más sobre el coche de sustitución',
+			'faq_title'         => 'Asistencia en carretera %s: preguntas frecuentes',
+			'nearby_title'      => 'Zonas cercanas y más ayuda',
+			'nearby_text'       => 'También enviamos ayuda a %s y a las carreteras entre ellas.',
+			'city_link'         => 'Asistencia en carretera en %s',
+			'all_areas'         => 'Todas las zonas de servicio',
+			'get_assistance'    => 'Solicitar asistencia',
+			'all_services'      => 'Todos los servicios',
+			'coverage'          => 'Cobertura en Albania',
+			'final_title'       => '¿Averiado %s? Llámanos ahora.',
+			'call_label'        => 'Llamar al %s',
+			'languages_label'   => 'Esta página en:',
+			'service_name'      => 'Asistencia en carretera 24/7 %s',
+			'service_in'        => '%1$s %2$s',
+			'offer_catalog'     => 'Servicios de asistencia en carretera %s',
+			'service_type'      => 'Asistencia en carretera y grúa',
 		),
 	);
 	return isset( $ui[ $lang ] ) ? $ui[ $lang ] : $ui['en'];
+}
+
+/**
+ * Place with its preposition ("in Saranda", "at Tirana Airport") for sentence templates.
+ *
+ * @param array<string, mixed> $city City data with `lang`, `source` and `short`.
+ * @return string
+ */
+function road_aid_city_in( $city ) {
+	$airport = array(
+		'en' => 'at Tirana Airport',
+		'sq' => 'në Aeroportin e Rinasit',
+		'it' => 'all\'aeroporto di Tirana',
+		'de' => 'am Flughafen Tirana',
+		'es' => 'en el aeropuerto de Tirana',
+	);
+	if ( 'roadside-assistance-tirana-airport' === $city['source'] && isset( $airport[ $city['lang'] ] ) ) {
+		return $airport[ $city['lang'] ];
+	}
+	$prepositions = array(
+		'en' => 'in',
+		'sq' => 'në',
+		'it' => 'a',
+		'de' => 'in',
+		'es' => 'en',
+	);
+	$prep = isset( $prepositions[ $city['lang'] ] ) ? $prepositions[ $city['lang'] ] : 'in';
+	return $prep . ' ' . $city['short'];
 }
 
 /**
@@ -173,6 +228,17 @@ function road_aid_city_service_catalog_i18n( $lang ) {
 			'replacement' => array( 'name' => 'Ersatzwagen', 'desc' => 'Ein Ersatzwagen während der Reparatur, je nach Verfügbarkeit.' ),
 			'english'     => array( 'name' => 'Englischsprachiges Team', 'desc' => 'Unser 24/7-Team spricht Englisch und Albanisch und hilft täglich Touristen.' ),
 		),
+		'es' => array(
+			'towing'      => array( 'name' => 'Grúa y rescate de vehículos', 'desc' => 'Traslado en grúa a un taller, a tu hotel o a un lugar seguro.' ),
+			'jumpstart'   => array( 'name' => 'Arranque de batería', 'desc' => 'Ayuda en el sitio con la batería descargada y sustitución si hace falta.' ),
+			'tire'        => array( 'name' => 'Cambio de rueda', 'desc' => 'Montaje de la rueda de repuesto y ayuda con pinchazos.' ),
+			'fuel'        => array( 'name' => 'Entrega de combustible', 'desc' => 'Te llevamos combustible si te quedas sin él entre gasolineras.' ),
+			'lockout'     => array( 'name' => 'Llaves dentro del coche', 'desc' => 'Llaves encerradas o perdidas: te ayudamos a entrar sin daños.' ),
+			'accident'    => array( 'name' => 'Rescate tras accidente', 'desc' => 'Rescate tras una colisión o una salida de la carretera, y ayuda con los siguientes pasos.' ),
+			'repair'      => array( 'name' => 'Gestión de la reparación', 'desc' => 'Buscamos un taller local de confianza y te mantenemos informado.' ),
+			'replacement' => array( 'name' => 'Coche de sustitución', 'desc' => 'Un coche de sustitución mientras reparan el tuyo, según disponibilidad.' ),
+			'english'     => array( 'name' => 'Atención en inglés', 'desc' => 'Nuestro equipo 24/7 habla inglés y albanés y está acostumbrado a ayudar a turistas.' ),
+		),
 	);
 	return isset( $catalogs[ $lang ] ) ? $catalogs[ $lang ] : array();
 }
@@ -182,7 +248,7 @@ function road_aid_city_service_catalog_i18n( $lang ) {
  *
  * @return array<string, array<string, mixed>>
  */
-function road_aid_city_landing_translations() {
+function road_aid_city_landing_translations_base() {
 	return array(
 		/* ───────────── Albanian ───────────── */
 		'asistence-rrugore-sarande' => array(
@@ -645,6 +711,53 @@ function road_aid_city_landing_translations() {
 	);
 }
 
+foreach ( glob( __DIR__ . '/city-i18n/*.php' ) as $road_aid_city_i18n_file ) {
+	require_once $road_aid_city_i18n_file;
+}
+
+/**
+ * Supported page languages and their codes.
+ *
+ * @return array<string, array{name:string, hreflang:string, html:string, locale:string}>
+ */
+function road_aid_city_languages() {
+	return array(
+		'en' => array( 'name' => 'English', 'hreflang' => 'en', 'html' => 'en-US', 'locale' => 'en_US' ),
+		'sq' => array( 'name' => 'Shqip', 'hreflang' => 'sq-AL', 'html' => 'sq-AL', 'locale' => 'sq_AL' ),
+		'it' => array( 'name' => 'Italiano', 'hreflang' => 'it', 'html' => 'it-IT', 'locale' => 'it_IT' ),
+		'de' => array( 'name' => 'Deutsch', 'hreflang' => 'de', 'html' => 'de-DE', 'locale' => 'de_DE' ),
+		'es' => array( 'name' => 'Español', 'hreflang' => 'es', 'html' => 'es-ES', 'locale' => 'es_ES' ),
+	);
+}
+
+/**
+ * Language names shown in the on-page language row.
+ *
+ * @return array<string, string>
+ */
+function road_aid_city_language_names() {
+	return wp_list_pluck( road_aid_city_languages(), 'name' );
+}
+
+/**
+ * All translated city pages keyed by slug: the base entries plus every inc/city-i18n/{lang}.php file.
+ *
+ * @return array<string, array<string, mixed>>
+ */
+function road_aid_city_landing_translations() {
+	static $all = null;
+	if ( null === $all ) {
+		$all = road_aid_city_landing_translations_base();
+		foreach ( array_keys( road_aid_city_languages() ) as $lang ) {
+			$fn = 'road_aid_city_translations_' . $lang;
+			if ( function_exists( $fn ) ) {
+				$all = array_merge( $all, $fn() );
+			}
+		}
+	}
+	return $all;
+}
+
 /**
  * Language => slug map for all versions of a city page (English included).
  *
@@ -677,117 +790,265 @@ function road_aid_get_city_translation( $slug ) {
 	if ( ! isset( $all[ $t['source'] ] ) ) {
 		return null;
 	}
-	$data = array_merge( $all[ $t['source'] ], $t );
-	unset( $data['extra'] );
-	return $data;
+	$source = $all[ $t['source'] ];
+	if ( ! isset( $t['extra'] ) ) {
+		unset( $source['extra'] );
+	}
+	return array_merge( $source, $t );
 }
 
 /**
- * Language names shown in the on-page language row.
+ * Translated versions of the Service Areas hub, keyed by slug.
+ *
+ * @return array<string, array<string, mixed>>
+ */
+function road_aid_service_areas_translations() {
+	return array(
+		'zonat-e-sherbimit' => array(
+			'lang'        => 'sq',
+			'title'       => 'Zonat e shërbimit',
+			'eyebrow'     => 'Shqipëri',
+			'lead'        => 'Asistencë rrugore dhe karrotrec 24/7 në qytetet kryesore, zonat turistike dhe rrugët e Shqipërisë. Zgjidhni zonën tuaj për informacion lokal, ose na telefononi nga kudo.',
+			'cta_note'    => 'Asistencë rrugore 24/7 kudo në Shqipëri',
+			'areas_title' => 'Asistencë rrugore sipas zonës',
+			'areas_sub'   => 'Rrugët lokale, defektet më të shpeshta dhe përgjigje për çdo zonë që mbulojmë.',
+			'groups'      => array( 'Tirana dhe Shqipëria e Mesme', 'Riviera Shqiptare', 'Veriu dhe Alpet', 'Jugu dhe Lindja' ),
+			'view'        => 'Shiko faqen e %s →',
+			'more_title'  => 'Nuk e gjeni zonën tuaj?',
+			'more_text'   => 'Dispeçeria jonë 24/7 mbulon gjithë Shqipërinë, përfshirë qytetet e vogla, rrugët nacionale, qafat malore dhe anën shqiptare të pikave kufitare me Greqinë, Maqedoninë e Veriut, Kosovën dhe Malin e Zi. Na telefononi nga kudo dhe ne dërgojmë partnerin më të afërt.',
+			'coverage'    => 'Shiko hartën e plotë të mbulimit',
+			'final_title' => 'Ju u prish makina diku në Shqipëri? Na telefononi tani.',
+			'seo_title'   => 'Zonat e Shërbimit | Asistencë Rrugore 24/7 në Shqipëri | Road Aid Europe',
+			'meta'        => 'Zonat e shërbimit të Road Aid Europe: asistencë rrugore dhe karrotrec 24/7 në Tiranë, Durrës, Vlorë, Sarandë, Ksamil, Himarë, Shkodër, Berat dhe në gjithë Shqipërinë.',
+		),
+		'zone-servite' => array(
+			'lang'        => 'it',
+			'title'       => 'Zone servite',
+			'eyebrow'     => 'Albania',
+			'lead'        => 'Soccorso stradale e carro attrezzi 24/7 nelle principali città, zone turistiche e strade dell\'Albania. Scegli la tua zona per le informazioni locali, oppure chiamaci da qualsiasi luogo.',
+			'cta_note'    => 'Soccorso stradale 24/7 in tutta l\'Albania',
+			'areas_title' => 'Soccorso stradale per zona',
+			'areas_sub'   => 'Strade locali, guasti più comuni e risposte per ogni zona servita.',
+			'groups'      => array( 'Tirana e Albania centrale', 'Riviera albanese', 'Nord e Alpi albanesi', 'Sud ed est dell\'Albania' ),
+			'view'        => 'Vai alla pagina di %s →',
+			'more_title'  => 'Non trovi la tua zona?',
+			'more_text'   => 'La nostra centrale 24/7 copre tutta l\'Albania, comprese le città più piccole, le strade nazionali, i passi di montagna e il lato albanese dei valichi con Grecia, Macedonia del Nord, Kosovo e Montenegro. Chiamaci ovunque tu sia e inviamo il partner disponibile più vicino.',
+			'coverage'    => 'Vedi la mappa completa della copertura',
+			'final_title' => 'In panne in Albania? Chiamaci ora.',
+			'seo_title'   => 'Zone Servite | Soccorso Stradale 24/7 in Albania | Road Aid Europe',
+			'meta'        => 'Zone servite da Road Aid Europe: soccorso stradale e carro attrezzi 24/7 a Tirana, Durazzo, Valona, Saranda, Ksamil, Himara, Scutari, Berat e in tutta l\'Albania.',
+		),
+		'einsatzgebiete' => array(
+			'lang'        => 'de',
+			'title'       => 'Einsatzgebiete',
+			'eyebrow'     => 'Albanien',
+			'lead'        => 'Pannenhilfe und Abschleppdienst rund um die Uhr in Albaniens wichtigsten Städten, Urlaubsregionen und Reiserouten. Wählen Sie Ihre Region für lokale Informationen oder rufen Sie uns von überall an.',
+			'cta_note'    => 'Pannenhilfe rund um die Uhr in ganz Albanien',
+			'areas_title' => 'Pannenhilfe nach Region',
+			'areas_sub'   => 'Lokale Straßen, typische Pannen und Antworten für jedes Gebiet, das wir abdecken.',
+			'groups'      => array( 'Tirana und Mittelalbanien', 'Albanische Riviera', 'Nordalbanien und die Alpen', 'Süd- und Ostalbanien' ),
+			'view'        => 'Seite für %s ansehen →',
+			'more_title'  => 'Ihr Ort ist nicht dabei?',
+			'more_text'   => 'Unsere 24/7-Einsatzzentrale deckt ganz Albanien ab, auch kleinere Orte, Nationalstraßen, Bergpässe und die albanische Seite der Grenzübergänge nach Griechenland, Nordmazedonien, Kosovo und Montenegro. Rufen Sie uns an, wo immer Sie sind, und wir schicken den nächsten verfügbaren Partner.',
+			'coverage'    => 'Komplette Abdeckungskarte ansehen',
+			'final_title' => 'Panne irgendwo in Albanien? Rufen Sie uns jetzt an.',
+			'seo_title'   => 'Einsatzgebiete | Pannenhilfe 24/7 in Albanien | Road Aid Europe',
+			'meta'        => 'Einsatzgebiete von Road Aid Europe: Pannenhilfe und Abschleppdienst rund um die Uhr in Tirana, Durrës, Vlora, Saranda, Ksamil, Himara, Shkodra, Berat und ganz Albanien.',
+		),
+		'zonas-de-servicio' => array(
+			'lang'        => 'es',
+			'title'       => 'Zonas de servicio',
+			'eyebrow'     => 'Albania',
+			'lead'        => 'Asistencia en carretera y grúa 24/7 en las principales ciudades, zonas turísticas y rutas de Albania. Elige tu zona para ver información local, o llámanos desde cualquier lugar.',
+			'cta_note'    => 'Asistencia en carretera 24/7 en toda Albania',
+			'areas_title' => 'Asistencia en carretera por zona',
+			'areas_sub'   => 'Carreteras locales, averías habituales y respuestas para cada zona que cubrimos.',
+			'groups'      => array( 'Tirana y Albania central', 'Riviera albanesa', 'Norte de Albania y los Alpes', 'Sur y este de Albania' ),
+			'view'        => 'Ver la página de %s →',
+			'more_title'  => '¿No encuentras tu zona?',
+			'more_text'   => 'Nuestra central 24/7 cubre toda Albania, incluidas las ciudades pequeñas, las carreteras nacionales, los puertos de montaña y el lado albanés de los pasos fronterizos con Grecia, Macedonia del Norte, Kosovo y Montenegro. Llámanos estés donde estés y enviamos al colaborador disponible más cercano.',
+			'coverage'    => 'Ver el mapa completo de cobertura',
+			'final_title' => '¿Averiado en Albania? Llámanos ahora.',
+			'seo_title'   => 'Zonas de Servicio | Asistencia en Carretera 24/7 en Albania | Road Aid Europe',
+			'meta'        => 'Zonas de servicio de Road Aid Europe: asistencia en carretera y grúa 24/7 en Tirana, Durrës, Vlora, Saranda, Ksamil, Himara, Shkodër, Berat y toda Albania.',
+		),
+	);
+}
+
+/**
+ * Hub data for a slug: English defaults merged with the translation.
+ *
+ * @param string $slug Page slug.
+ * @return array<string, mixed>|null
+ */
+function road_aid_get_service_areas_page( $slug ) {
+	$en = array(
+		'lang'        => 'en',
+		'title'       => 'Service Areas',
+		'eyebrow'     => 'Albania',
+		'lead'        => '24/7 roadside assistance and towing in Albania\'s main cities, tourist areas and travel routes. Choose your location for local information, or call us from anywhere.',
+		'cta_note'    => '24/7 roadside help anywhere in Albania',
+		'areas_title' => 'Roadside assistance by location',
+		'areas_sub'   => 'Local roads, common breakdowns and answers for each area we serve.',
+		'groups'      => array( 'Tirana and central Albania', 'Albanian Riviera', 'Northern Albania and the Alps', 'Southern and eastern Albania' ),
+		'view'        => 'View %s page →',
+		'more_title'  => 'Don\'t see your location?',
+		'more_text'   => 'Our 24/7 dispatch covers all of Albania, including smaller towns, national roads, mountain passes and the Albanian side of the border crossings with Greece, North Macedonia, Kosovo and Montenegro. Call us from wherever you are and we send the nearest available partner.',
+		'coverage'    => 'See the full coverage map',
+		'final_title' => 'Broken down somewhere in Albania? Call us now.',
+		'seo_title'   => 'Service Areas | 24/7 Roadside Assistance Across Albania | Road Aid Europe',
+		'meta'        => road_aid_service_areas_meta(),
+	);
+	if ( road_aid_service_areas_slug() === $slug ) {
+		return $en;
+	}
+	$translations = road_aid_service_areas_translations();
+	return isset( $translations[ $slug ] ) ? array_merge( $en, $translations[ $slug ] ) : null;
+}
+
+/**
+ * Hub data for the current page, if it is the hub or one of its translations.
+ *
+ * @return array<string, mixed>|null
+ */
+function road_aid_current_service_areas_page() {
+	if ( ! is_page() ) {
+		return null;
+	}
+	return road_aid_get_service_areas_page( (string) get_post_field( 'post_name', get_queried_object_id() ) );
+}
+
+/**
+ * Hub slug for a language.
+ *
+ * @param string $lang Language code.
+ * @return string
+ */
+function road_aid_service_areas_slug_for_lang( $lang ) {
+	foreach ( road_aid_service_areas_translations() as $slug => $data ) {
+		if ( $data['lang'] === $lang ) {
+			return $slug;
+		}
+	}
+	return road_aid_service_areas_slug();
+}
+
+/**
+ * Language => slug map for the hub.
  *
  * @return array<string, string>
  */
-function road_aid_city_language_names() {
-	return array(
-		'en' => 'English',
-		'sq' => 'Shqip',
-		'it' => 'Italiano',
-		'de' => 'Deutsch',
-	);
+function road_aid_service_areas_group() {
+	$group = array( 'en' => road_aid_service_areas_slug() );
+	foreach ( road_aid_service_areas_translations() as $slug => $data ) {
+		$group[ $data['lang'] ] = $slug;
+	}
+	return $group;
 }
 
 /**
- * hreflang alternates for city pages that have translations.
+ * Language and its version group for the current city page or hub.
+ *
+ * @return array{lang:string, group:array<string,string>}|null
  */
-function road_aid_city_landing_hreflang() {
-	if ( ! function_exists( 'road_aid_get_city_landing' ) ) {
-		return;
+function road_aid_city_current_language_context() {
+	if ( ! is_page() ) {
+		return null;
 	}
 	$city = road_aid_get_city_landing();
-	if ( ! $city ) {
+	if ( $city ) {
+		return array(
+			'lang'  => $city['lang'],
+			'group' => road_aid_city_translation_group( $city['source'] ),
+		);
+	}
+	$hub = road_aid_current_service_areas_page();
+	if ( $hub ) {
+		return array(
+			'lang'  => $hub['lang'],
+			'group' => road_aid_service_areas_group(),
+		);
+	}
+	return null;
+}
+
+/**
+ * Page language from the request path, used before the main query runs.
+ *
+ * @param string $path Request path without slashes.
+ * @return string|null
+ */
+function road_aid_city_lang_for_path( $path ) {
+	$translations = road_aid_city_landing_translations();
+	if ( isset( $translations[ $path ] ) ) {
+		return $translations[ $path ]['lang'];
+	}
+	$hubs = road_aid_service_areas_translations();
+	return isset( $hubs[ $path ] ) ? $hubs[ $path ]['lang'] : null;
+}
+
+/**
+ * hreflang alternates for city pages and the hub.
+ */
+function road_aid_city_landing_hreflang() {
+	$ctx = road_aid_city_current_language_context();
+	if ( ! $ctx || count( $ctx['group'] ) < 2 ) {
 		return;
 	}
-	$group = road_aid_city_translation_group( $city['source'] );
-	if ( count( $group ) < 2 ) {
-		return;
+	$languages = road_aid_city_languages();
+	foreach ( $ctx['group'] as $lang => $slug ) {
+		echo '<link rel="alternate" hreflang="' . esc_attr( $languages[ $lang ]['hreflang'] ) . '" href="' . esc_url( road_aid_city_landing_url( $slug ) ) . '" />' . "\n";
 	}
-	$codes = array(
-		'en' => 'en',
-		'sq' => 'sq-AL',
-		'it' => 'it',
-		'de' => 'de',
-	);
-	foreach ( $group as $lang => $slug ) {
-		echo '<link rel="alternate" hreflang="' . esc_attr( $codes[ $lang ] ) . '" href="' . esc_url( road_aid_city_landing_url( $slug ) ) . '" />' . "\n";
-	}
-	echo '<link rel="alternate" hreflang="x-default" href="' . esc_url( road_aid_city_landing_url( $group['en'] ) ) . '" />' . "\n";
+	echo '<link rel="alternate" hreflang="x-default" href="' . esc_url( road_aid_city_landing_url( $ctx['group']['en'] ) ) . '" />' . "\n";
 }
 add_action( 'wp_head', 'road_aid_city_landing_hreflang', 2 );
 
 /**
- * html lang attribute for translated city pages.
+ * html lang attribute for translated city pages and hubs.
  *
  * @param string $output Attributes.
  * @return string
  */
 function road_aid_city_landing_language_attributes( $output ) {
-	if ( is_admin() || ! function_exists( 'road_aid_get_city_landing' ) || ! is_page() ) {
+	if ( is_admin() ) {
 		return $output;
 	}
-	$city = road_aid_get_city_landing();
-	if ( ! $city || 'en' === $city['lang'] ) {
+	$ctx = road_aid_city_current_language_context();
+	if ( ! $ctx || 'en' === $ctx['lang'] ) {
 		return $output;
 	}
-	$map = array(
-		'sq' => 'sq-AL',
-		'it' => 'it-IT',
-		'de' => 'de-DE',
-	);
-	return ' lang="' . esc_attr( $map[ $city['lang'] ] ) . '"';
+	$languages = road_aid_city_languages();
+	return ' lang="' . esc_attr( $languages[ $ctx['lang'] ]['html'] ) . '"';
 }
 add_filter( 'language_attributes', 'road_aid_city_landing_language_attributes', 20 );
 
 /**
- * Yoast Open Graph locale and schema language for translated city pages.
+ * Yoast Open Graph locale for translated city pages and hubs.
  *
  * @param string $locale Locale.
  * @return string
  */
 function road_aid_city_landing_og_locale( $locale ) {
-	if ( ! is_page() ) {
+	$ctx = road_aid_city_current_language_context();
+	if ( ! $ctx || 'en' === $ctx['lang'] ) {
 		return $locale;
 	}
-	$city = road_aid_get_city_landing();
-	if ( ! $city || 'en' === $city['lang'] ) {
-		return $locale;
-	}
-	$map = array(
-		'sq' => 'sq_AL',
-		'it' => 'it_IT',
-		'de' => 'de_DE',
-	);
-	return $map[ $city['lang'] ];
+	$languages = road_aid_city_languages();
+	return $languages[ $ctx['lang'] ]['locale'];
 }
 add_filter( 'wpseo_og_locale', 'road_aid_city_landing_og_locale', 20 );
 
 /**
- * Keep Yoast WebPage schema inLanguage in sync on translated city pages.
+ * Keep Yoast WebPage schema inLanguage in sync on translated city pages and hubs.
  *
  * @param array $data Schema piece.
  * @return array
  */
 function road_aid_city_landing_schema_language( $data ) {
-	if ( ! is_page() ) {
-		return $data;
-	}
-	$city = road_aid_get_city_landing();
-	if ( $city && 'en' !== $city['lang'] && isset( $data['inLanguage'] ) ) {
-		$map                = array(
-			'sq' => 'sq-AL',
-			'it' => 'it-IT',
-			'de' => 'de-DE',
-		);
-		$data['inLanguage'] = $map[ $city['lang'] ];
+	$ctx = road_aid_city_current_language_context();
+	if ( $ctx && 'en' !== $ctx['lang'] && isset( $data['inLanguage'] ) ) {
+		$languages          = road_aid_city_languages();
+		$data['inLanguage'] = $languages[ $ctx['lang'] ]['html'];
 	}
 	return $data;
 }

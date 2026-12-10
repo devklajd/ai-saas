@@ -58,10 +58,12 @@
 				<div class="footer-column">
 					<h4 class="footer-title"><?php esc_html_e( 'Service Areas', 'road-aid-europe' ); ?></h4>
 					<div class="footer-links">
+						<?php $road_aid_footer_lang = road_aid_get_current_lang(); ?>
 						<?php foreach ( array_slice( road_aid_city_landings(), 0, 6, true ) as $road_aid_city_slug => $road_aid_city ) : ?>
-							<a href="<?php echo esc_url( road_aid_city_landing_url( $road_aid_city_slug ) ); ?>"><?php echo esc_html( $road_aid_city['short'] ); ?></a>
+							<?php $road_aid_city_link = road_aid_city_link_for_lang( $road_aid_city_slug, $road_aid_footer_lang ); ?>
+							<a href="<?php echo esc_url( $road_aid_city_link['url'] ); ?>"><?php echo esc_html( $road_aid_city['short'] ); ?></a>
 						<?php endforeach; ?>
-						<a href="<?php echo esc_url( road_aid_city_landing_url( road_aid_service_areas_slug() ) ); ?>"><?php esc_html_e( 'All service areas', 'road-aid-europe' ); ?></a>
+						<a href="<?php echo esc_url( road_aid_city_landing_url( road_aid_service_areas_slug_for_lang( $road_aid_footer_lang ) ) ); ?>"><?php esc_html_e( 'All service areas', 'road-aid-europe' ); ?></a>
 					</div>
 				</div>
 				<?php endif; ?>

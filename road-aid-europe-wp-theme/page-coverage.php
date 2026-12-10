@@ -230,7 +230,7 @@ get_header();
 								<?php endforeach; ?>
 							</ul>
 							<?php if ( function_exists( 'road_aid_service_areas_slug' ) ) : ?>
-								<p class="coverage-map-lead" style="margin-top:14px;"><a href="<?php echo esc_url( road_aid_city_landing_url( road_aid_service_areas_slug() ) ); ?>"><?php esc_html_e( 'Browse all service areas', 'road-aid-europe' ); ?> →</a></p>
+								<p class="coverage-map-lead" style="margin-top:14px;"><a href="<?php echo esc_url( road_aid_city_landing_url( road_aid_service_areas_slug_for_lang( road_aid_get_current_lang() ) ) ); ?>"><?php esc_html_e( 'Browse all service areas', 'road-aid-europe' ); ?> →</a></p>
 							<?php endif; ?>
 						</div>
 						<div class="coverage-map-split-map">
