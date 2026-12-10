@@ -20,6 +20,11 @@ if ( file_exists( $road_aid_home_debug_file ) ) {
 	require_once $road_aid_home_debug_file;
 }
 
+$road_aid_city_landings_file = get_template_directory() . '/inc/city-landings.php';
+if ( file_exists( $road_aid_city_landings_file ) ) {
+	require_once $road_aid_city_landings_file;
+}
+
 /**
  * Check if we're in installation/upgrade mode
  * This prevents theme functions from interfering with WordPress or plugin installation
